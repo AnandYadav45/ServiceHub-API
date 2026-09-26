@@ -8,11 +8,13 @@ import com.servicehub.amc.repository.AmcPlanRepository;
 import com.servicehub.amc.service.AmcPlanService;
 import com.servicehub.common.exceptions.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class AmcPlanServiceImpl implements AmcPlanService {
 
     private final AmcPlanRepository amcPlanRepository;
@@ -28,7 +30,7 @@ public class AmcPlanServiceImpl implements AmcPlanService {
     public List<AmcPlanResponse> findAll() {
         List<AmcPlanResponse> list = new ArrayList<>();
         for (AmcPlan amcPlan : amcPlanRepository.findAll()) {
-            AmcPlanResponse response = AmcPlanMapper.toResponse(amcPlan);
+            AmcPlanResponse response = amcPlanMapper.toResponse(amcPlan);
             list.add(response);
         }
         return list;
@@ -46,6 +48,6 @@ public class AmcPlanServiceImpl implements AmcPlanService {
             amcPlan = amcPlanMapper.toEntity(request);
         }
         AmcPlan saved = amcPlanRepository.save(amcPlan);
-        return AmcPlanMapper.toResponse(saved);
+        return amcPlanMapper.toResponse(saved);
     }
 }

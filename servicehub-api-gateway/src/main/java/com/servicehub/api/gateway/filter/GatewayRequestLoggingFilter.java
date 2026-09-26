@@ -1,5 +1,6 @@
-package com.servicehub.api.gateway.logging;
+package com.servicehub.api.gateway.filter;
 
+import com.servicehub.api.gateway.helper.GatewayFilterOrder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
@@ -33,6 +34,6 @@ public class GatewayRequestLoggingFilter implements WebFilter, Ordered {
 
     @Override
     public int getOrder() {
-        return -1;
+        return GatewayFilterOrder.REQUEST_LOGGING;
     }
 }

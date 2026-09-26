@@ -8,6 +8,7 @@ public class ServiceHubGatewayApplication {
 	
 	public static void main(String[] args) {
 		SpringApplication.run(ServiceHubGatewayApplication.class, args);
+		System.out.println("ServiceHubGatewayApplication is running !!!!");
 	}
 
 }

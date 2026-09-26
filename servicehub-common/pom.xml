@@ -98,15 +98,6 @@
               <artifactId>caffeine</artifactId>
           </dependency>
 
-
-
-<!--          <dependency>-->
-<!--              <groupId>net.logstash.logback</groupId>-->
-<!--              <artifactId>logstash-logback-encoder</artifactId>-->
-<!--              &lt;!&ndash; check Maven Central for the current release when you add this — this library ships-->
-<!--                   frequent minor versions, worth a quick look rather than trusting a number here going stale &ndash;&gt;-->
-<!--          </dependency>-->
-
         <!-- Lombok — used on shared DTOs/exceptions (@Getter, @Builder etc.) -->
         <dependency>
             <groupId>org.projectlombok</groupId>

@@ -27,7 +27,7 @@ public interface ServiceRequestMapper {
     void updateEntityFromRequest(ServiceRequestSaveRequest request, @MappingTarget ServiceRequest serviceRequest);
 
     @Mapping(target = "vendorId", source = "assignedVendor.id")
-    @Mapping(target = "vendorName", source = "assignedVendor.businessName")
+    @Mapping(target = "vendorName", source = "assignedVendor.fullName")
     @Mapping(target = "subCategoryId", source = "subCategory.id")
     @Mapping(target = "subCategoryName", source = "subCategory.name")
     @Mapping(target = "addressId", source = "address.id")

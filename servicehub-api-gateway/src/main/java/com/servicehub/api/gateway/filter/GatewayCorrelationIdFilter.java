@@ -1,7 +1,9 @@
-package com.servicehub.api.gateway.logging;
+package com.servicehub.api.gateway.filter;
 
+import com.servicehub.api.gateway.helper.GatewayFilterOrder;
 import org.springframework.core.Ordered;
 import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
@@ -9,6 +11,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
+@Component
 public class GatewayCorrelationIdFilter implements WebFilter, Ordered {
 
     public static final String CORRELATION_ID_HEADER = "X-Correlation-ID";
@@ -32,6 +35,6 @@ public class GatewayCorrelationIdFilter implements WebFilter, Ordered {
 
     @Override
     public int getOrder() {
-        return -1;
+        return GatewayFilterOrder.CORRELATION_ID;
     }
 }

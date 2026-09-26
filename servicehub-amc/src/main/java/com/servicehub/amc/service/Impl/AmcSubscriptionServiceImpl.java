@@ -35,7 +35,7 @@ public class AmcSubscriptionServiceImpl implements AmcSubscriptionService {
     public List<AmcSubscriptionResponse> findAll() {
         return subscriptionRepository.findAll()
                 .stream()
-                .map(AmcSubscriptionMapper::toResponse)
+                .map(subscriptionMapper::toResponse)
                 .toList();
     }
 

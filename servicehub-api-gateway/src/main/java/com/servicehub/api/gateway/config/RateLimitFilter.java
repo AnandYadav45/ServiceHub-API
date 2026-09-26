@@ -2,17 +2,21 @@ package com.servicehub.api.gateway.config;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
+import com.servicehub.api.gateway.helper.GatewayFilterOrder;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Component
 public class RateLimitFilter  implements GlobalFilter, Ordered {
     private static final int MAX_REQUESTS_PER_WINDOW = 5;
     private static final String[] LIMITED_PATH_PREFIXES = {
@@ -21,7 +25,7 @@ public class RateLimitFilter  implements GlobalFilter, Ordered {
             "/api/v1/auth/forgot-password"
     };
 
-    // Key: caller IP. Each entry expires after 1 minute, which resets that IP's count —
+    // Key: caller IP. Each entry expires after 1 minute, which resets that IP count —
     // a simple fixed-window limiter, entirely in-memory.
     private final Cache<String, AtomicInteger> requestCounts = Caffeine.newBuilder()
             .expireAfterWrite(1, TimeUnit.MINUTES)
@@ -33,7 +37,8 @@ public class RateLimitFilter  implements GlobalFilter, Ordered {
         String path = exchange.getRequest().getURI().getPath();
         boolean limited = false;
         for (String prefix : LIMITED_PATH_PREFIXES) {
-            if (path.startsWith(prefix)) { limited = true; break; }
+            if (path.startsWith(prefix)) {
+                limited = true; break; }
         }
         if (!limited) {
             return chain.filter(exchange);
@@ -44,7 +49,7 @@ public class RateLimitFilter  implements GlobalFilter, Ordered {
                 : "unknown";
 
         AtomicInteger count = requestCounts.get(clientIp, ip -> new AtomicInteger(0));
-        if (count.incrementAndGet() > MAX_REQUESTS_PER_WINDOW) {
+        if (Objects.requireNonNull(count).incrementAndGet() > MAX_REQUESTS_PER_WINDOW) {
             exchange.getResponse().setStatusCode(HttpStatus.TOO_MANY_REQUESTS);
             return exchange.getResponse().setComplete();
         }
@@ -54,6 +59,6 @@ public class RateLimitFilter  implements GlobalFilter, Ordered {
 
     @Override
     public int getOrder() {
-        return -1;   // runs before routing
+        return GatewayFilterOrder.RATE_LIMIT;   // runs before routing
     }
 }

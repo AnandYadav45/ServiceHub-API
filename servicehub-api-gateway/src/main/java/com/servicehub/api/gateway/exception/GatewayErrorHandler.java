@@ -1,4 +1,4 @@
-package com.servicehub.api.gateway.config;
+package com.servicehub.api.gateway.exception;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.servicehub.common.dto.ApiError;
