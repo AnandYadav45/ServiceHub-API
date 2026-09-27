@@ -7,7 +7,12 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Entity
-@Table(name = "users")
+@Table(name = "users",indexes = {
+        @Index(name = "idx_users_email", columnList = "email"),
+        @Index(name = "idx_users_phone_number", columnList = "phone_number"),
+        @Index(name = "idx_users_email_status", columnList = "email, is_active"),
+        @Index(name = "idx_users_role", columnList = "user_role")
+})
 @Setter @Getter
 @NoArgsConstructor
 public class User extends BaseEntity {

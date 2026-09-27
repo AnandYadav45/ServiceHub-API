@@ -1,6 +1,5 @@
 package com.servicehub.auth.config;
 
-
 import com.servicehub.common.config.SecurityHeaderCustomizer;
 import com.servicehub.common.filter.JwtAuthenticationFilter;
 import com.servicehub.common.security.jwt.RestAccessDeniedHandler;

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+    <springProperty scope="context"
+                    name="APP_NAME"
+                    source="spring.application.name"
+                    defaultValue="servicehub-auth"/>
+
+    <springProperty scope="context"
+                    name="LOG_PATH"
+                    source="logging.file.path"
+                    defaultValue="D:/Anand Yadav/Claud Computer API/logs"/>
+
+
+    <!-- ============================================================
+         Common properties
+         ============================================================ -->
+
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId:-}] [%X{requestId:-}] %logger{50} - %msg%n"/>
+
+    <property name="CONSOLE_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"/>
+
+
+    <!-- ============================================================
+         Console Appender
+         ============================================================ -->
+
+    <appender name="CONSOLE"
+              class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+    </appender>
+
+
+    <appender name="APPLICATION_FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <!-- Current active log -->
+        <file>${LOG_PATH}/${APP_NAME}/${APP_NAME}.log</file>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>
+                ${LOG_PATH}/${APP_NAME}/archive/${APP_NAME}-debug.%d{yyyy-MM-dd}.%i.log.gz
+            </fileNamePattern>
+
+            <!-- Maximum size of each log file -->
+            <maxFileSize>20MB</maxFileSize>
+
+            <!-- Keep logs for 30 days -->
+            <maxHistory>30</maxHistory>
+
+            <!-- Total compressed archive size.Prevents unlimited disk usage.  -->
+            <totalSizeCap>5GB</totalSizeCap>
+
+            <!-- Clean old archives when application starts -->
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+
+        </rollingPolicy>
+
+    </appender>
+
+
+    <!-- ============================================================
+         ERROR FILE APPENDER
+
+         Only ERROR logs are written here.
+
+         ============================================================ -->
+
+    <appender name="ERROR_FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/${APP_NAME}/${APP_NAME}-error.log</file>
+
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                ${LOG_PATH}/${APP_NAME}/error-archive/${APP_NAME}-error.%d{yyyy-MM-dd}.%i.log.gz
+            </fileNamePattern>
+
+            <maxFileSize>20MB</maxFileSize>
+
+            <maxHistory>30</maxHistory>
+
+            <totalSizeCap>2GB</totalSizeCap>
+
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+
+        </rollingPolicy>
+
+    </appender>
+
+    <!-- ============================================================
+     DATABASE CONNECTION LOG
+     ============================================================ -->
+
+    <appender name="DB_CONNECTION_FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/${APP_NAME}/${APP_NAME}-db-connection.log</file>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                ${LOG_PATH}/${APP_NAME}/db-archive/${APP_NAME}-db-connection.%d{yyyy-MM-dd}.%i.log.gz
+            </fileNamePattern>
+
+            <maxFileSize>20MB</maxFileSize>
+
+            <maxHistory>30</maxHistory>
+
+            <totalSizeCap>2GB</totalSizeCap>
+
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+
+        </rollingPolicy>
+
+    </appender>
+
+
+    <appender name="ASYNC_APPLICATION"
+              class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>10000</queueSize>
+
+        <!--
+            Don't discard INFO/WARN/ERROR when queue becomes full.
+            Keeping this false is safer for production diagnostics.
+        -->
+        <discardingThreshold>0</discardingThreshold>
+
+        <!--
+            Wait for queued logs during shutdown.
+        -->
+        <neverBlock>false</neverBlock>
+
+        <appender-ref ref="APPLICATION_FILE"/>
+
+    </appender>
+
+
+    <!-- ============================================================
+         ASYNC ERROR LOGGER
+         ============================================================ -->
+
+    <appender name="ASYNC_ERROR"
+              class="ch.qos.logback.classic.AsyncAppender">
+
+        <queueSize>5000</queueSize>
+
+        <discardingThreshold>0</discardingThreshold>
+
+        <neverBlock>false</neverBlock>
+
+        <appender-ref ref="ERROR_FILE"/>
+
+    </appender>
+
+
+    <!-- ============================================================
+         ROOT LOGGER
+         ============================================================ -->
+
+    <root level="INFO">
+
+        <!-- Console -->
+        <appender-ref ref="CONSOLE"/>
+
+        <!-- Application file -->
+        <appender-ref ref="ASYNC_APPLICATION"/>
+
+        <!-- Error file -->
+        <appender-ref ref="ASYNC_ERROR"/>
+
+    </root>
+
+
+    <!-- ============================================================
+         Reduce noisy framework logging
+         ============================================================ -->
+
+    <logger name="org.springframework" level="INFO"/>
+
+    <logger name="org.hibernate" level="WARN"/>
+
+    <logger name="org.apache.tomcat" level="INFO"/>
+
+    <logger name="com.zaxxer.hikari" level="INFO"/>
+
+    <logger name="com.servicehub.auth.db"
+            level="INFO"
+            additivity="false">
+
+        <appender-ref ref="DB_CONNECTION_FILE"/>
+        <appender-ref ref="CONSOLE"/>
+
+    </logger>
+
+</configuration>

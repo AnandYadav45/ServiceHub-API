@@ -17,9 +17,9 @@ public class ProductImage extends BaseEntity {
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
-    @Column(nullable = false)
+    @Column(name = "product_image-url", nullable = false)
     private String imageUrl;   // relative path — e.g. "products/abc123.jpg"
 
-    @Column(nullable = false)
+    @Column(name = "display_order", nullable = false)
     private Integer displayOrder = 0;
 }
