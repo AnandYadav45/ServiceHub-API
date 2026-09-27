@@ -1,6 +1,6 @@
 package com.servicehub.crm.catalog.service;
 
-import com.servicehub.common.exceptions.ResourceNotFoundException;
+import com.servicehub.common.exception.ResourceNotFoundException;
 import com.servicehub.crm.catalog.dto.SubCategoryResponse;
 import com.servicehub.crm.catalog.dto.SubCategorySaveRequest;
 import com.servicehub.crm.catalog.entity.Category;

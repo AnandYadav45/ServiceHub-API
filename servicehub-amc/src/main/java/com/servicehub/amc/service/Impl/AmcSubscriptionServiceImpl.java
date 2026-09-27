@@ -10,7 +10,7 @@ import com.servicehub.amc.repository.AmcPlanRepository;
 import com.servicehub.amc.repository.AmcSubscriptionRepository;
 import com.servicehub.amc.service.AmcSubscriptionService;
 import com.servicehub.common.util.CodeGeneratorUtil;
-import com.servicehub.common.exceptions.ResourceNotFoundException;
+import com.servicehub.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.transaction.annotation.Transactional;

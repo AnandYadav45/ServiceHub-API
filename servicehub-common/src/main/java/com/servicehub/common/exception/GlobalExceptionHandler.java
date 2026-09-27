@@ -1,4 +1,4 @@
-package com.servicehub.common.exceptions;
+package com.servicehub.common.exception;
 
 import com.servicehub.common.dto.ApiError;
 import com.servicehub.common.dto.ApiResponse;

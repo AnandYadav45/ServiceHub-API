@@ -4,11 +4,13 @@ import com.servicehub.api.gateway.helper.GatewayFilterOrder;
 import com.servicehub.common.security.jwt.JwtTokenProvider;
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
 import reactor.core.publisher.Mono;
 
+@Component
 public class GatewayJwtAuthFilter implements WebFilter, Ordered {
 
     private final JwtTokenProvider jwtTokenProvider;
@@ -21,7 +23,7 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
             "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/otp",
             "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password",
             "/api/v1/auth/refresh", "/api/v1/auth/logout",
-            "/uploads/", "/actuator/health"
+            "/uploads/", "/actuator/health", "/api/v1/auth/test"
     };
 
 

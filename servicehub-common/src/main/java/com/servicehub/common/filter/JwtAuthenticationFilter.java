@@ -16,11 +16,13 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.List;
 
+@Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenProvider jwtTokenProvider;
@@ -28,7 +30,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     public JwtAuthenticationFilter(JwtTokenProvider jwtTokenProvider, ObjectMapper objectMapper){
         this.jwtTokenProvider=jwtTokenProvider;
-        this.objectMapper=objectMapper;
+        this.objectMapper = objectMapper;
     }
 
     @Override
@@ -44,29 +46,60 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = header.substring(7);
         try {
             Claims claims = jwtTokenProvider.parseClaims(token);
-            Integer userId = Integer.parseInt(claims.getId());
+          //  Integer userId = Integer.parseInt(claims.getId());
+            Long userId = Long.parseLong(claims.getSubject());
             String role = claims.get("role", String.class);
 
             List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role));
             var authentication = new UsernamePasswordAuthenticationToken(userId, null, authorities);
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
-            filterChain.doFilter(request,response);
+            filterChain.doFilter(request, response);
 
-        }catch (JwtException | IllegalArgumentException ex){
-            String message = (ex instanceof ExpiredJwtException) ? "Token expired" : "Invalid token";
-            writeErrorResponse(response, message, (JwtException) ex);
+        } catch (ExpiredJwtException ex) {
 
+            writeErrorResponse(
+                    response,
+                    "Token expired",
+                    "SECURITY-401-002"
+            );
+
+        } catch (JwtException | IllegalArgumentException ex) {
+
+            writeErrorResponse(
+                    response,
+                    "Invalid token",
+                    "SECURITY-401-001"
+            );
         }
 
     }
 
-    private void writeErrorResponse(HttpServletResponse response, String message, JwtException ex) throws IOException {
+//    private void writeErrorResponse(HttpServletResponse response, String message, JwtException ex) throws IOException {
+//        response.setStatus(HttpStatus.UNAUTHORIZED.value());
+//        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+//        String code = (ex instanceof ExpiredJwtException) ? "SECURITY-401-002" : "SECURITY-401-001";
+//        response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error(code, message)));
+//  //      response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error(message)));
+//    }
+
+    private void writeErrorResponse(
+            HttpServletResponse response,
+            String message,
+            String errorCode) throws IOException {
+
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        String code = (ex instanceof ExpiredJwtException) ? "SECURITY-401-002" : "SECURITY-401-001";
-        response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error(code, message)));
-//        response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error(message)));
+
+        response.getWriter().write(
+                objectMapper.writeValueAsString(
+                        ApiResponse.error(
+                                errorCode,
+                                message
+                        )
+                )
+        );
     }
+
 
 }

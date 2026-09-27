@@ -18,6 +18,12 @@ public class AuthController {
         this.authService = authService;
     }
 
+
+    @GetMapping("/test")
+    public ApiResponse<String> test() {
+        return ApiResponse.success("Auth service is working");
+    }
+
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequest request) {
         authService.register(request);

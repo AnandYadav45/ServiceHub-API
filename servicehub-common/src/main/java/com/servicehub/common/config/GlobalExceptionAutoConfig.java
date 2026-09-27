@@ -1,7 +1,7 @@
 package com.servicehub.common.config;
 
 
-import com.servicehub.common.exceptions.GlobalExceptionHandler;
+import com.servicehub.common.exception.GlobalExceptionHandler;
 import com.servicehub.common.logging.CorrelationIdFilter;
 import com.servicehub.common.logging.RequestLoggingFilter;
 import org.springframework.boot.autoconfigure.AutoConfiguration;

@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.core.Ordered;
 
 @AutoConfiguration
-@ConditionalOnProperty(prefix = "app.encryption", name = "enabled", havingValue = "false")
+@ConditionalOnProperty(prefix = "app.encryption", name = "enabled", havingValue = "true", matchIfMissing = false)
 public class EncryptionAutoConfig {
 
     @Bean

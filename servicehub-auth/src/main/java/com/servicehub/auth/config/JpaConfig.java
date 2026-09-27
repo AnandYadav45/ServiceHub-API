@@ -6,5 +6,5 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class JpaConfig extends AbstractJpaConfig {
     @Override protected String getBasePackage() { return "com.servicehub.auth.entity"; }
-    @Override protected String getSchema() { return "auth"; }
+    @Override protected String getSchema() { return "servicehub"; }
 }

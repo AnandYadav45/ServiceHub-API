@@ -15,13 +15,14 @@ import java.time.LocalDateTime;
 @Setter @Getter
 @NoArgsConstructor
 public class RefreshToken extends BaseEntity {
+
     @Column(nullable = false, unique = true, length = 512)
     private String token;
 
-    @Column(nullable = false)
+    @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @Column(nullable = false)
+    @Column(name = "expire_at", nullable = false)
     private LocalDateTime expiresAt;
 
     @Column(nullable = false)

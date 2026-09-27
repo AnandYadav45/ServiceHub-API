@@ -13,14 +13,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.security.web.SecurityFilterChain;
 
 @AutoConfiguration
-@ConditionalOnClass(SecurityFilterChain.class)
+@ConditionalOnClass({SecurityFilterChain.class, ObjectMapper.class})
 public class JwtSecurityAutoConfig {
 
     @Bean
     @ConditionalOnMissingBean
     public JwtTokenProvider jwtTokenProvider(
-            @Value("${jwt.secret}") String secret,
-            @Value("${jwt.expiration-ms}") long expirationMs) {
+            @Value("${security.jwt.secret}") String secret,
+            @Value("${security.jwt.expiration}") long expirationMs) {
         return new JwtTokenProvider(secret, expirationMs);
     }
 

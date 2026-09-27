@@ -24,12 +24,12 @@ public abstract class BaseEntity {
     private Long id;
 
     @CreatedDate
-    @Column(nullable = false,updatable = false)
-    private LocalDateTime created_At;
+    @Column(name = "created_at", nullable = false,updatable = false)
+    private LocalDateTime createdAt;
 
     @LastModifiedDate
-    @Column(nullable = false)
-    private LocalDateTime updated_At;
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
 
     @Override
     public boolean equals(Object o) {

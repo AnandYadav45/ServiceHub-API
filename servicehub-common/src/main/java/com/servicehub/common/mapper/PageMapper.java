@@ -1,5 +1,6 @@
-package com.servicehub.common.dto;
+package com.servicehub.common.mapper;
 
+import com.servicehub.common.dto.PagedResponse;
 import org.springframework.data.domain.Page;
 
 public class PageMapper {

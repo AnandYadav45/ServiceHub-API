@@ -35,8 +35,9 @@
   	<module>servicehub-amc</module>
   <!--	<module>servicehub-notification</module>-->
       <!--  <module>servicehub-payment</module>-->
-  	<module>servicehub-api-gateway</module>
-  	<module>servicehub-crm</module>
+      <module>servicehub-api-gateway</module>
+      <module>servicehub-crm</module>
+      <module>servicehub-common-core</module>
   </modules>
   
   
@@ -56,6 +57,12 @@
              <artifactId>servicehub-common</artifactId>
              <version>${project.version}</version>
 		 </dependency>
+         <!-- ADD THIS -->
+         <dependency>
+             <groupId>com.servicehub</groupId>
+             <artifactId>servicehub-common-core</artifactId>
+             <version>${project.version}</version>
+         </dependency>
          <dependency>
              <groupId>org.postgresql</groupId>
              <artifactId>postgresql</artifactId>

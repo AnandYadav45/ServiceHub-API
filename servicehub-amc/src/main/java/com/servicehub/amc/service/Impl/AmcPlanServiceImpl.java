@@ -6,7 +6,7 @@ import com.servicehub.amc.entity.AmcPlan;
 import com.servicehub.amc.mapper.AmcPlanMapper;
 import com.servicehub.amc.repository.AmcPlanRepository;
 import com.servicehub.amc.service.AmcPlanService;
-import com.servicehub.common.exceptions.ResourceNotFoundException;
+import com.servicehub.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

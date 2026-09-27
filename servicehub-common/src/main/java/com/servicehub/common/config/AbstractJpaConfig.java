@@ -27,7 +27,7 @@ public abstract class AbstractJpaConfig {
         factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
 
         Properties props = new Properties();
-        props.put("hibernate.hbm2ddl.auto", "validate");
+        props.put("hibernate.hbm2ddl.auto", "update");
         props.put("hibernate.default_schema", getSchema());
         props.put("hibernate.jdbc.batch_size", "25");
         props.put("hibernate.order_inserts", "true");

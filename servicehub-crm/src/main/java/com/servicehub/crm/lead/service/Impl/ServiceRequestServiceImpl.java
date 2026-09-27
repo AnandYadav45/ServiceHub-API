@@ -1,7 +1,7 @@
 package com.servicehub.crm.lead.service.Impl;
 
 import com.servicehub.common.util.CodeGeneratorUtil;
-import com.servicehub.common.exceptions.ResourceNotFoundException;
+import com.servicehub.common.exception.ResourceNotFoundException;
 import com.servicehub.crm.catalog.entity.SubCategory;
 import com.servicehub.crm.catalog.repository.SubCategoryRepository;
 import com.servicehub.crm.lead.dto.ServiceRequestResponse;

@@ -2,6 +2,7 @@ package com.servicehub.common.filter;
 
 import com.servicehub.common.logging.CorrelationIdFilter;
 import org.slf4j.MDC;
+import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
 
 public class CorrelationIdPropagationFilter {

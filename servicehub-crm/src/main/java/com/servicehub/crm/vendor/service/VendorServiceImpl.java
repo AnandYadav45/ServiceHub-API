@@ -1,6 +1,6 @@
 package com.servicehub.crm.vendor.service;
 
-import com.servicehub.common.exceptions.ResourceNotFoundException;
+import com.servicehub.common.exception.ResourceNotFoundException;
 import com.servicehub.crm.mapper.VendorMapper;
 import com.servicehub.crm.vendor.dto.VendorResponse;
 import com.servicehub.crm.vendor.dto.VendorSaveRequest;

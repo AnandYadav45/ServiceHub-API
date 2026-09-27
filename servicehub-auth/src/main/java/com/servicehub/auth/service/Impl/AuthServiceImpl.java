@@ -9,9 +9,9 @@ import com.servicehub.auth.repository.UserRepository;
 import com.servicehub.auth.service.AuthService;
 import com.servicehub.auth.service.OtpService;
 import com.servicehub.common.enums.UserRole;
-import com.servicehub.common.exceptions.BusinessValidationException;
-import com.servicehub.common.exceptions.ResourceNotFoundException;
-import com.servicehub.common.exceptions.UnauthorizedException;
+import com.servicehub.common.exception.BusinessValidationException;
+import com.servicehub.common.exception.ResourceNotFoundException;
+import com.servicehub.common.exception.UnauthorizedException;
 import com.servicehub.common.security.jwt.JwtTokenProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -41,7 +41,7 @@ public class AuthServiceImpl implements AuthService {
             JwtTokenProvider jwtTokenProvider,
             PasswordEncoder passwordEncoder,
             OtpService otpService,
-            UserMapper userMapper, @Value("${jwt.refresh-expiration-ms}") long refreshExpirationMs)
+            UserMapper userMapper, @Value("${security.jwt.refresh-expiration}") long refreshExpirationMs)
     {
         this.userRepository = userRepository;
         this.refreshTokenRepository = refreshTokenRepository;
@@ -60,7 +60,7 @@ public class AuthServiceImpl implements AuthService {
         User user = new User();
         user.setName(request.fullName());
         user.setActive(false);
-        user.setContact(request.contact());
+        user.setPhoneNumber(request.phoneNumber());
         user.setEmail(request.email());
         user.setRole(UserRole.CUSTOMER);
         user.setPassword(passwordEncoder.encode(request.password()));
@@ -72,7 +72,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public AuthResponse login(LoginRequest request) {
-        User user = userRepository.findByPhoneNumber(request.contact())
+        User user = userRepository.findByPhoneNumber(request.phoneNumber())
                 .orElseThrow(() -> new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-001", "Invalid phone number or password"));
         if(!user.isActive()){
             throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-403-001", "Account not verified — please verify your phone number first");
