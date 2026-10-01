@@ -9,11 +9,15 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.web.SecurityFilterChain;
 
 @AutoConfiguration
-@ConditionalOnClass({SecurityFilterChain.class, ObjectMapper.class})
+@ConditionalOnWebApplication(
+        type = ConditionalOnWebApplication.Type.SERVLET
+)
+@ConditionalOnClass(SecurityFilterChain.class)
 public class JwtSecurityAutoConfig {
 
     @Bean
@@ -21,24 +25,33 @@ public class JwtSecurityAutoConfig {
     public JwtTokenProvider jwtTokenProvider(
             @Value("${security.jwt.secret}") String secret,
             @Value("${security.jwt.expiration}") long expirationMs) {
-        return new JwtTokenProvider(secret, expirationMs);
+        return new JwtTokenProvider(
+                secret,expirationMs
+        );
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public JwtAuthenticationFilter jwtAuthFilter(JwtTokenProvider jwtTokenProvider, ObjectMapper objectMapper) {
-        return new JwtAuthenticationFilter(jwtTokenProvider, objectMapper);
+    public JwtAuthenticationFilter jwtAuthenticationFilter(
+            JwtTokenProvider jwtTokenProvider,ObjectMapper objectMapper) {
+        return new JwtAuthenticationFilter(jwtTokenProvider,objectMapper );
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public RestAuthenticationEntryPoint restAuthenticationEntryPoint(ObjectMapper objectMapper) {
-        return new RestAuthenticationEntryPoint(objectMapper);
+    public RestAuthenticationEntryPoint
+    restAuthenticationEntryPoint(ObjectMapper objectMapper) {
+        return new RestAuthenticationEntryPoint(
+                objectMapper
+        );
     }
 
     @Bean
     @ConditionalOnMissingBean
     public RestAccessDeniedHandler restAccessDeniedHandler(ObjectMapper objectMapper) {
-        return new RestAccessDeniedHandler(objectMapper);
+        return new RestAccessDeniedHandler(
+                objectMapper
+        );
     }
+
 }

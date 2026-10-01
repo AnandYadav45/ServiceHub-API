@@ -20,9 +20,9 @@ public class LeadAssignment extends BaseEntity {
     @JoinColumn(name = "vendor_id", nullable = false)
     private Vendor vendor;   // same service — real relation
 
-    @Column(nullable = false)
+    @Column(name = "assign_by", nullable = false)
     private Long assignedByUserId;   // the admin — lives in AUTH — plain ID again
 
-    @Column(length = 20)
+    @Column(name = "vendor_response", length = 20)
     private String vendorResponse;
 }

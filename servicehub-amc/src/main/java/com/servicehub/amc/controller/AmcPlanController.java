@@ -24,7 +24,7 @@ public class AmcPlanController {
         this.amcPlanService = amcPlanService;
     }
 
-    @GetMapping
+    @GetMapping("/test")
     public String testing(){
         return "Amc test services running!!!";
     }

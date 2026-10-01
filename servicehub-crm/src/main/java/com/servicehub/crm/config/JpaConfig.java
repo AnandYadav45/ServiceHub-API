@@ -9,6 +9,6 @@ public class JpaConfig extends AbstractJpaConfig {
         return "com.servicehub.crm";
     }
     @Override protected String getSchema() {
-        return "crm";
+        return "servicehub";
     }
 }

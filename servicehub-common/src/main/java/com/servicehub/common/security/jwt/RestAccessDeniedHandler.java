@@ -6,6 +6,7 @@ import com.servicehub.common.dto.ApiResponse;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
@@ -13,7 +14,7 @@ import org.springframework.security.web.access.AccessDeniedHandler;
 
 import java.io.IOException;
 
-public class RestAccessDeniedHandler implements AccessDeniedHandler {
+public class    RestAccessDeniedHandler implements AccessDeniedHandler {
     private final ObjectMapper objectMapper;
 
     public RestAccessDeniedHandler(ObjectMapper objectMapper) {
@@ -27,8 +28,7 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
 
         response.setStatus(HttpStatus.FORBIDDEN.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setHeader( HttpHeaders.CACHE_CONTROL,"no-store" );
         response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error("SECURITY-403-001", "Access denied")));
-        // response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error("Access denied")));
-
     }
 }

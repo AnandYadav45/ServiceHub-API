@@ -10,9 +10,20 @@ import java.util.List;
 @Setter
 @ConfigurationProperties(prefix = "app.cors")
 public class CorsProperties {
-    private List<String> allowedOrigins = List.of("http://localhost:4200");
-    private List<String> allowedMethods = List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS");
-    private List<String> allowedHeaders = List.of("Authorization", "Content-Type", "X-Correlation-ID");
-    private long maxAge = 3600L;
 
+    private List<String> allowedOrigins = List.of(
+            "http://localhost:4200"
+    );
+    private List<String> allowedMethods = List.of(
+            "GET","POST","PUT","PATCH","DELETE","OPTIONS"
+    );
+    private List<String> allowedHeaders = List.of(
+            "Authorization","Content-Type","Accept","X-Correlation-ID"
+    );
+    private List<String> exposedHeaders = List.of(
+            "X-Correlation-ID", "Retry-After"
+    );
+    private boolean allowCredentials = true;
+
+    private long maxAge = 3600L;
 }

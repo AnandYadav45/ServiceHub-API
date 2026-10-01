@@ -2,7 +2,7 @@ package com.servicehub.common.exception;
 
 import com.servicehub.common.dto.ApiError;
 import com.servicehub.common.dto.ApiResponse;
-import com.servicehub.common.logging.CorrelationIdFilter;
+import com.servicehub.common.filter.CorrelationIdFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
@@ -96,16 +96,31 @@ public class GlobalExceptionHandler {
     // that same ID so a user/support can reference it without ever seeing internals.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleUnexpected(Exception ex, HttpServletRequest request) {
-        String traceId = MDC.get(CorrelationIdFilter.MDC_KEY);
-        log.error("Unhandled exception on {} [traceId={}]", request.getRequestURI(), traceId, ex);
+        String correlationId = MDC.get(CorrelationIdFilter.MDC_KEY);
+        log.error("Unhandled exception on {} [correlationId={}]",
+                request.getRequestURI(),
+                correlationId,ex
+        );
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "COMMON-500-001",
-                "An unexpected error occurred. Reference: " + traceId, null);
+                "An unexpected error occurred. Reference: " + correlationId, null);
     }
 
     @ExceptionHandler(DownstreamServiceException.class)
     public ResponseEntity<ApiResponse<Void>> handleDownstreamServiceException(DownstreamServiceException ex, HttpServletRequest request) {
-        log.error("[{}] Downstream call failed on {}: {}", ex.getErrorCode(), request.getRequestURI(), ex.getMessage(), ex.getCause());
-        return build(ex.getHttpStatus(), ex.getErrorCode(), ex.getMessage(), null);
+        log.error(
+                "Downstream call failed [errorCode={}, uri={}, message={}]",
+                ex.getErrorCode(),
+                request.getRequestURI(),
+                ex.getMessage(),
+                ex
+        );
+
+        return build(
+                ex.getHttpStatus(),
+                ex.getErrorCode(),
+                ex.getMessage(),
+                null
+        );
     }
 
 

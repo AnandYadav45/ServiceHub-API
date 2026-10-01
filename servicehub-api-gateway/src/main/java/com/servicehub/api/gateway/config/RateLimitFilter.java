@@ -11,13 +11,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
-
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Component
-public class RateLimitFilter  implements GlobalFilter, Ordered {
+public class RateLimitFilter implements GlobalFilter, Ordered {
     private static final int MAX_REQUESTS_PER_WINDOW = 5;
     private static final String[] LIMITED_PATH_PREFIXES = {
             "/api/v1/auth/login",
@@ -62,3 +61,4 @@ public class RateLimitFilter  implements GlobalFilter, Ordered {
         return GatewayFilterOrder.RATE_LIMIT;   // runs before routing
     }
 }
+

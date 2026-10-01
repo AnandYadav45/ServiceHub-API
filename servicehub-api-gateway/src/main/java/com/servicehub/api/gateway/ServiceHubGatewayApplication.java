@@ -4,13 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(
-		scanBasePackages = {
-				"com.servicehub.api.gateway",
-				"com.servicehub.common"
-	    }
-//		exclude = {
-//				DataSourceAutoConfiguration.class
-//		}
+//		scanBasePackages = {
+//				"com.servicehub.api.gateway",
+//				"com.servicehub.common"
+//	    }
 )
 public class ServiceHubGatewayApplication {
 	

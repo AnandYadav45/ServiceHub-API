@@ -4,6 +4,7 @@ import com.servicehub.api.gateway.helper.GatewayFilterOrder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
@@ -17,18 +18,29 @@ public class GatewayRequestLoggingFilter implements WebFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
-        if (exchange.getRequest().getURI().getPath().startsWith("/actuator")) {
+        String path = exchange.getRequest().getURI().getPath();
+
+        if (path.startsWith("/actuator/")) {
             return chain.filter(exchange);
         }
 
-        long start = System.currentTimeMillis();
-        return chain.filter(exchange).doFinally(signalType -> {
-            long durationMs = System.currentTimeMillis() - start;
-            log.info("{} {} -> {} ({} ms)",
-                    exchange.getRequest().getMethod(),
-                    exchange.getRequest().getURI().getPath(),
-                    exchange.getResponse().getStatusCode(),
-                    durationMs);
+        long start = System.nanoTime();
+        return chain.filter(exchange)
+                .doFinally(signalType -> {
+            long durationMs = (System.nanoTime() - start)/1000000;
+            Object correlationId = exchange.getAttribute(CorrelationIdGlobalFilter.CORRELATION_ID_ATTRIBUTE);
+            HttpStatusCode status = exchange.getResponse().getStatusCode();
+            String statusValue = status == null
+                    ? "UPSET"
+                    : String.valueOf(status.value());
+                    log.info("correlationId={} method={} path={} " + "status={} durationMs={} signal={}",
+                            correlationId,
+                            exchange.getRequest().getMethod(),
+                            path,
+                            statusValue,
+                            durationMs,
+                            signalType
+            );
         });
     }
 

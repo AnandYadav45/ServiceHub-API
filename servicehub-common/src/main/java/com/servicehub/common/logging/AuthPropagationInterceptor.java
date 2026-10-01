@@ -1,6 +1,7 @@
 package com.servicehub.common.logging;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
@@ -18,7 +19,7 @@ public class AuthPropagationInterceptor implements ClientHttpRequestInterceptor 
             HttpServletRequest currentRequest = attrs.getRequest();
             String authHeader = currentRequest.getHeader("Authorization");
             if (authHeader != null) {
-                request.getHeaders().add("Authorization", authHeader);
+                request.getHeaders().set(HttpHeaders.AUTHORIZATION, authHeader);
             }
         }
         return execution.execute(request, body);

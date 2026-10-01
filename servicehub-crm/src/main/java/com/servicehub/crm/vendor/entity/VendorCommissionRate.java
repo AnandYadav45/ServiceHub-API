@@ -11,7 +11,11 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "")
+@Table(name = "vendor_commission_rate",
+indexes = {
+        @Index(name = "idx_vendor_comm_rate_vendor_id",columnList = "vendor_id"),
+        @Index(name = "idx_vendor_comm_rate_sub_category_id",columnList = "sub_category_id")
+})
 @Setter @Getter
 @NoArgsConstructor
 public class VendorCommissionRate extends BaseEntity {
@@ -24,9 +28,9 @@ public class VendorCommissionRate extends BaseEntity {
     @JoinColumn(name = "sub_category_id", nullable = false)
     private SubCategory subCategory;   // vendor and catalog are the same service now — real relation is correct
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(name = "commission_value", nullable = false, precision = 10, scale = 2)
     private BigDecimal commissionValue;
 
-    @Column(nullable = false)
+    @Column(name = "effective_from", nullable = false)
     private LocalDate effectiveFrom = LocalDate.now();
 }

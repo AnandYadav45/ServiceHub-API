@@ -1,0 +1,8 @@
+com.servicehub.common.config.CorrelationIdAutoConfig
+com.servicehub.common.config.EncryptionAutoConfig
+com.servicehub.common.config.GlobalExceptionAutoConfig
+com.servicehub.common.config.InterceptorAutoConfig
+com.servicehub.common.config.JpaAuditingAutoConfig
+com.servicehub.common.config.JwtSecurityAutoConfig
+com.servicehub.common.config.RestClientAutoConfiguration
+com.servicehub.common.config.CaffeineCacheConfig

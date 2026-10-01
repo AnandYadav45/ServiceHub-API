@@ -12,8 +12,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "products", indexes = {
-        @Index(name = "idx_products_brand_name", columnList = "brand_name", unique = true),
-        @Index(name = "idx_products_model_name",columnList = "model_name" ),
+        @Index(name = "idx_products_brand_model", columnList = "brand_name, model_name"),
         @Index(name = "idx_products_vendor_id", columnList = "vendor_id")
 })
 @Getter @Setter

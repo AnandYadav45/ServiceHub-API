@@ -1,5 +1,6 @@
-package com.servicehub.common.logging;
+package com.servicehub.common.filter;
 
+import com.servicehub.common.util.RegexPatternsUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,11 +19,9 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
 
-        // If an upstream caller (the gateway, or another service) already generated one,
-        // reuse it — that's what makes the SAME id show up in multiple services' logs for
-        // one logical user action, instead of a new id being minted at every hop.
         String correlationId = request.getHeader(CORRELATION_ID_HEADER);
-        if (correlationId == null || correlationId.isBlank()) {
+        if (correlationId == null || correlationId.isBlank() ||
+                !RegexPatternsUtil.VALID_CORRELATION_ID.matcher(correlationId).matches()) {
             correlationId = UUID.randomUUID().toString();
         }
 

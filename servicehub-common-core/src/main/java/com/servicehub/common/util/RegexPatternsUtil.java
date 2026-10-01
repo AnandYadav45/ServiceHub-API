@@ -22,6 +22,8 @@ public final class RegexPatternsUtil {
 
     public static final Pattern EMAIL = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
 
+    public static final Pattern VALID_CORRELATION_ID = Pattern.compile("^[A-Za-z0-9._-]{8,64}$");
+
     public static final String USERNAME = "^[a-zA-Z0-9_]{4,20}$";
 
     public static final String PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@#$%^&+=!*()_\\-]).{8,}$";

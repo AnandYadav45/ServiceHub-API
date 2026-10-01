@@ -17,10 +17,10 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class ServiceRequest extends BaseEntity {
 
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(name = "request_code", nullable = false, unique = true, length = 20)
     private String requestCode;
 
-    @Column(nullable = false)
+    @Column(name = "customer_id", nullable = false)
     private Long customerId;   // auth service — plain ID, on purpose
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -36,12 +36,14 @@ public class ServiceRequest extends BaseEntity {
     private SubCategory subCategory;   // same service — real relation
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "request_status", nullable = false, length = 20)
     private RequestStatus status = RequestStatus.NEW;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "quote_price",precision = 10, scale = 2)
     private BigDecimal quotedPrice;
+    @Column(name = "final_price", precision = 10, scale = 2)
     private BigDecimal finalPrice;
 }
