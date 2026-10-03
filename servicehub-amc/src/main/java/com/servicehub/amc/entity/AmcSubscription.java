@@ -11,7 +11,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "amc_subcriptions",indexes = {
+@Table(name = "amc_subscriptions",indexes = {
         @Index(name = "idx_amc_subcriptions_subscription_code",columnList = "subscription_code"),
         @Index(name = "idx_amc_subscription_customer_id",columnList = "customer_id"),
         @Index(name = "idx_amc_subscription_amc_plan_id",columnList = "amc_plan_id"),

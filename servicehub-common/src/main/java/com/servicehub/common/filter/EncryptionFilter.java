@@ -26,7 +26,7 @@ public class EncryptionFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         HttpServletRequest requestToUse = request;
-        if(request.getContentLength() > 0){
+        if(request.getContentLengthLong() > 0){
             String rowBody = StreamUtils.copyToString(request.getInputStream(), StandardCharsets.UTF_8);
             String decryptedJson = encryptor.decrypt(rowBody);
             requestToUse = new DecryptedRequestWrapper(request, decryptedJson);

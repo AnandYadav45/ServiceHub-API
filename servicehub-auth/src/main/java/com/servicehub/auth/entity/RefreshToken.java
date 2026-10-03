@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "refresh_tokens", indexes = {
-        @Index(name = "idx_refresh_tokens_user_id", columnList = "user_id",unique = true)
+        @Index(name = "idx_refresh_tokens_user_id", columnList = "user_id",unique = false)
 })
 @Setter @Getter
 @NoArgsConstructor

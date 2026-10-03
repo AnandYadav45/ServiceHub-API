@@ -17,7 +17,10 @@ import org.springframework.security.web.SecurityFilterChain;
 @ConditionalOnWebApplication(
         type = ConditionalOnWebApplication.Type.SERVLET
 )
-@ConditionalOnClass(SecurityFilterChain.class)
+@ConditionalOnClass({
+        SecurityFilterChain.class,
+        ObjectMapper.class
+})
 public class JwtSecurityAutoConfig {
 
     @Bean

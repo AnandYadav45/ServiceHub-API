@@ -25,6 +25,7 @@
       <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+      <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
   </properties>
   
   
@@ -89,7 +90,12 @@
              <artifactId>jjwt-jackson</artifactId>
              <version>${jsonwebtoken.version}</version>
          </dependency>
-	 </dependencies>
+         <dependency>
+             <groupId>net.logstash.logback</groupId>
+             <artifactId>logstash-logback-encoder</artifactId>
+             <version>${logstash-logback-encoder.version}</version>
+         </dependency>
+     </dependencies>
  </dependencyManagement>
  
  

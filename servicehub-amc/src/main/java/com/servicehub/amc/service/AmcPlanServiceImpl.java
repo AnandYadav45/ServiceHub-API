@@ -1,11 +1,10 @@
-package com.servicehub.amc.service.Impl;
+package com.servicehub.amc.service;
 
 import com.servicehub.amc.dto.AmcPlanResponse;
 import com.servicehub.amc.dto.AmcPlanSaveRequest;
 import com.servicehub.amc.entity.AmcPlan;
 import com.servicehub.amc.mapper.AmcPlanMapper;
 import com.servicehub.amc.repository.AmcPlanRepository;
-import com.servicehub.amc.service.AmcPlanService;
 import com.servicehub.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

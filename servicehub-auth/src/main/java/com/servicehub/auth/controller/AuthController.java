@@ -3,6 +3,7 @@ package com.servicehub.auth.controller;
 import com.servicehub.auth.dto.*;
 import com.servicehub.auth.service.AuthService;
 import com.servicehub.common.dto.ApiResponse;
+import com.servicehub.common.security.AuthenticatedUser;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -64,8 +65,8 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<ApiResponse<UserDto>> me(@AuthenticationPrincipal Long userId) {
-        return ResponseEntity.ok(ApiResponse.success(authService.getCurrentUser(userId)));
+    public ResponseEntity<ApiResponse<UserDto>> me(@AuthenticationPrincipal AuthenticatedUser user) {
+        return ResponseEntity.ok(ApiResponse.success(authService.getCurrentUser(user.userId())));
     }
 
 }

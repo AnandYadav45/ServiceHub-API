@@ -1,4 +1,4 @@
-package com.servicehub.common.logging;
+package com.servicehub.common.interceptor;
 
 import com.servicehub.common.filter.CorrelationIdFilter;
 import jakarta.servlet.http.HttpServletRequest;

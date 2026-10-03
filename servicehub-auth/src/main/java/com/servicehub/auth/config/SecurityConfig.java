@@ -1,12 +1,10 @@
 package com.servicehub.auth.config;
 
-import com.servicehub.common.config.SecurityHeaderCustomizer;
 import com.servicehub.common.filter.JwtAuthenticationFilter;
 import com.servicehub.common.security.jwt.RestAccessDeniedHandler;
 import com.servicehub.common.security.jwt.RestAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -35,22 +33,22 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http){
         http
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(Customizer.withDefaults())
-                .headers(SecurityHeaderCustomizer::apply)
+//                .cors(Customizer.withDefaults())
+//                .headers(SecurityHeaderCustomizer::apply)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/health", "/v3/api-docs/**",
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html").permitAll()
                         .requestMatchers(
                                 "/api/v1/auth/register",
                                 "/api/v1/auth/login",
-                                "/api/v1/auth/forgot-password",
-                                "/api/v1/auth/reset-password",
-                                "/api/v1/auth/test"
-                        ).permitAll()
+                                    "/api/v1/auth/forgot-password",
+                                "/api/v1/auth/otp/**",
+                                "/api/v1/auth/test").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(exception -> exception
-
                         .authenticationEntryPoint(authenticationEntryPoint)
                         .accessDeniedHandler(accessDeniedHandler)
                 )
@@ -60,8 +58,6 @@ public class SecurityConfig {
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
-
-
 
     }
 }

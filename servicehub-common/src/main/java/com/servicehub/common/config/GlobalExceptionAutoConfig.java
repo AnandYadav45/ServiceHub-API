@@ -2,8 +2,7 @@ package com.servicehub.common.config;
 
 
 import com.servicehub.common.exception.GlobalExceptionHandler;
-import com.servicehub.common.filter.CorrelationIdFilter;
-import com.servicehub.common.logging.RequestLoggingFilter;
+import com.servicehub.common.filter.RequestLoggingFilter;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;

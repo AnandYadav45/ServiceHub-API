@@ -2,6 +2,7 @@ package com.servicehub.common.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.servicehub.common.dto.ApiResponse;
+import com.servicehub.common.security.AuthenticatedUser;
 import com.servicehub.common.security.jwt.JwtTokenProvider;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -66,8 +67,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     : role;
             List<GrantedAuthority> authorities =
                     List.of(new SimpleGrantedAuthority("ROLE_" + normalizedRole));
-
-            var authentication = new UsernamePasswordAuthenticationToken(userId, null, authorities);
+            AuthenticatedUser principal =
+                    new AuthenticatedUser(userId, normalizedRole);
+            var authentication = new UsernamePasswordAuthenticationToken(principal, null, authorities);
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
             filterChain.doFilter(request, response);

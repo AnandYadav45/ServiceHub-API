@@ -32,9 +32,14 @@ public class SecurityConfig {
                         e.authenticationEntryPoint(entryPoint)
                         .accessDeniedHandler(deniedHandler))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/actuator/health", "/uploads/**", "/v3/api-docs/**",
-                                "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/actuator/health")
+                        .permitAll()
+
+                        .requestMatchers("/api/v1/admin/products/**")
+                        .hasRole("ADMIN")
+
+                        .requestMatchers("/api/v1/orders/**")
+                        .hasAnyRole("CUSTOMER", "ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class)
                 .build();

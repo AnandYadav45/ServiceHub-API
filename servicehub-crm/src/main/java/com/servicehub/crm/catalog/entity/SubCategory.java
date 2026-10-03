@@ -18,7 +18,7 @@ import java.math.BigDecimal;
                 ),
                 @UniqueConstraint(
                         name = "uk_sub_category_category_slug",
-                        columnNames = {"category_id", "slug_name-"}
+                        columnNames = {"category_id", "slug_name"}
                 )
         })
 @Getter @Setter

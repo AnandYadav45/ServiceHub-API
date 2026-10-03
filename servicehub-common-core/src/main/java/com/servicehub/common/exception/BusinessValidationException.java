@@ -1,5 +1,6 @@
 package com.servicehub.common.exception;
 
+
 import org.springframework.http.HttpStatus;
 
 public class BusinessValidationException extends ServiceHubException{

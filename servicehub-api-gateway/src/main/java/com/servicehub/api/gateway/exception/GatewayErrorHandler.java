@@ -65,6 +65,14 @@ public class GatewayErrorHandler implements ErrorWebExceptionHandler {
                         null
                 )
         );
+        if (status.is5xxServerError()) {
+            log.error("Gateway request failed. correlationId={} path={} status={} exceptionType={}",
+                    correlationId, exchange.getRequest().getPath().value(), status.value(),
+                    ex.getClass().getSimpleName(), ex);
+        } else {
+            log.warn("Gateway rejected request. correlationId={} path={} status={}",
+                    correlationId, exchange.getRequest().getPath().value(), status.value());
+        }
 
         final byte[] bytes;
         try {

@@ -1,6 +1,5 @@
-package com.servicehub.common.logging;
+package com.servicehub.common.filter;
 
-import com.servicehub.common.filter.CorrelationIdFilter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

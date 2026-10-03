@@ -1,4 +1,4 @@
-package com.servicehub.common.logging;
+package com.servicehub.common.interceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpHeaders;

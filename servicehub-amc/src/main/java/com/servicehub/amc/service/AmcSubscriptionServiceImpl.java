@@ -1,4 +1,4 @@
-package com.servicehub.amc.service.Impl;
+package com.servicehub.amc.service;
 
 import com.servicehub.amc.dto.AmcSubscriptionResponse;
 import com.servicehub.amc.dto.AmcSubscriptionSaveRequest;
@@ -8,7 +8,6 @@ import com.servicehub.amc.enums.AmcStatus;
 import com.servicehub.amc.mapper.AmcSubscriptionMapper;
 import com.servicehub.amc.repository.AmcPlanRepository;
 import com.servicehub.amc.repository.AmcSubscriptionRepository;
-import com.servicehub.amc.service.AmcSubscriptionService;
 import com.servicehub.common.util.CodeGeneratorUtil;
 import com.servicehub.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;

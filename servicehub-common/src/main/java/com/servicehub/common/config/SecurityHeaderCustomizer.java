@@ -9,9 +9,11 @@ public class SecurityHeaderCustomizer {
         headers
                 .contentTypeOptions(c -> {})
                 .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
-                .httpStrictTransportSecurity( hsts -> hsts
-                        .includeSubDomains(true)
-                        .maxAgeInSeconds(31536000))
+
+                // Use in UAT/PROD
+//                .httpStrictTransportSecurity( hsts -> hsts
+//                        .includeSubDomains(true)
+//                        .maxAgeInSeconds(31536000))
                 .referrerPolicy( r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                 .cacheControl( c -> {});
 

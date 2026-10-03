@@ -1,4 +1,4 @@
-package com.servicehub.auth.service.Impl;
+package com.servicehub.auth.service;
 
 import com.servicehub.auth.dto.*;
 import com.servicehub.auth.entity.RefreshToken;
@@ -6,8 +6,6 @@ import com.servicehub.auth.entity.User;
 import com.servicehub.auth.mapper.UserMapper;
 import com.servicehub.auth.repository.RefreshTokenRepository;
 import com.servicehub.auth.repository.UserRepository;
-import com.servicehub.auth.service.AuthService;
-import com.servicehub.auth.service.OtpService;
 import com.servicehub.common.enums.UserRole;
 import com.servicehub.common.exception.BusinessValidationException;
 import com.servicehub.common.exception.ResourceNotFoundException;
@@ -27,6 +25,7 @@ import java.util.Base64;
 @Service
 public class AuthServiceImpl implements AuthService {
 
+    private final long accessExpirationMs;
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final JwtTokenProvider jwtTokenProvider;
@@ -41,7 +40,9 @@ public class AuthServiceImpl implements AuthService {
             JwtTokenProvider jwtTokenProvider,
             PasswordEncoder passwordEncoder,
             OtpService otpService,
-            UserMapper userMapper, @Value("${security.jwt.refresh-expiration}") long refreshExpirationMs)
+            UserMapper userMapper,
+            @Value("${security.jwt.refresh-expiration}") long refreshExpirationMs,
+            @Value("${security.jwt.expiration}") long accessExpirationMs)
     {
         this.userRepository = userRepository;
         this.refreshTokenRepository = refreshTokenRepository;
@@ -50,6 +51,7 @@ public class AuthServiceImpl implements AuthService {
         this.otpService = otpService;
         this.userMapper = userMapper;
         this.refreshExpirationMs = refreshExpirationMs;
+        this.accessExpirationMs = accessExpirationMs;
     }
 
 
@@ -74,11 +76,11 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse login(LoginRequest request) {
         User user = userRepository.findByPhoneNumber(request.phoneNumber())
                 .orElseThrow(() -> new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-001", "Invalid phone number or password"));
-        if(!user.isActive()){
-            throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-403-001", "Account not verified — please verify your phone number first");
+        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
+            throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-001", "Invalid phone number or password");
         }
-        if(!passwordEncoder.matches(request.password(), user.getPassword())){
-            throw new UnauthorizedException ( HttpStatus.UNAUTHORIZED, "AUTH-401-001", "Invalid phone number or password");
+        if (!user.isActive()) {
+            throw new BusinessValidationException(HttpStatus.FORBIDDEN, "AUTH-403-001", "Account not verified, please verify your phone number first");
         }
         return buildAuthResponse(user);
 
@@ -96,6 +98,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public void resetPassword(ResetPasswordRequest request) {
         if(!otpService.verify(request.phoneNumber(), request.otp())){
             throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-400-001", "Invalid or expired OTP");
@@ -107,6 +110,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public AuthResponse verifyOtp(OtpVerifyRequest request) {
         if (!otpService.verify(request.phoneNumber(), request.otp())) {
             throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-400-001", "Invalid or expired OTP");
@@ -132,6 +136,10 @@ public class AuthServiceImpl implements AuthService {
 
         User user = userRepository.findById(storedToken.getUserId())
                 .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "AUTH-404-001", "User not found"));
+
+        if (!user.isActive()) {
+            throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-004", "Account disabled");
+        }
 
         // Rotation: the old refresh token is revoked and a completely new pair issued. If a refresh
         // token is ever stolen, this limits how long it stays useful — and if the legitimate user's
@@ -201,7 +209,7 @@ public class AuthServiceImpl implements AuthService {
                 .accessToken(token)
                 .refreshToken(refreshTokenValue)
                 .tokenType("Bearer")
-                .expiresInMs(86400000)
+                .expiresInMs(accessExpirationMs)
                 .user(userMapper.toUser(user))
                 .build();
     }
@@ -214,7 +222,8 @@ public class AuthServiceImpl implements AuthService {
         RefreshToken refreshToken = new RefreshToken();
         refreshToken.setToken(tokenValue);
         refreshToken.setUserId(userId);
-        refreshToken.setExpiresAt(java.time.LocalDateTime.now().plusDays(30));
+        refreshToken.setExpiresAt(java.time.LocalDateTime.now()
+                .plus(refreshExpirationMs,ChronoUnit.MILLIS));
         refreshTokenRepository.save(refreshToken);
 
         return tokenValue;
