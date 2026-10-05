@@ -1,6 +1,6 @@
 package com.servicehub.api.gateway.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.servicehub.api.gateway.filter.GatewayJwtAuthFilter;
 import com.servicehub.common.security.jwt.JwtTokenProvider;
 import org.springframework.beans.factory.annotation.Value;

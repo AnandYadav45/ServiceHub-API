@@ -48,4 +48,11 @@ public class DecryptedRequestWrapper extends HttpServletRequestWrapper {
     public BufferedReader getReader(){
         return new BufferedReader(new InputStreamReader(getInputStream(), StandardCharsets.UTF_8));
     }
+
+    @Override
+    public int getContentLength() { return decryptedBody.length; }
+
+    @Override
+    public long getContentLengthLong() { return decryptedBody.length; }
+
 }

@@ -9,6 +9,8 @@ import com.servicehub.commerce.order.repository.OrderRepository;
 import com.servicehub.commerce.product.entity.Product;
 import com.servicehub.commerce.product.enums.OrderStatus;
 import com.servicehub.commerce.product.repository.ProductRepository;
+import com.servicehub.common.exception.UnauthorizedException;
+import com.servicehub.common.security.CurrentUser;
 import com.servicehub.common.util.CodeGeneratorUtil;
 import com.servicehub.common.exception.BusinessValidationException;
 import com.servicehub.common.exception.ResourceNotFoundException;
@@ -37,7 +39,14 @@ public class OrderServiceImpl implements OrderService{
     @Override
     @Transactional
     public OrderResponse save(OrderSaveRequest request) {
-        Long currentUserId = (Long) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Long currentUserId =  CurrentUser.getUserId();
+        if (currentUserId == null) {
+            throw new UnauthorizedException(
+                    HttpStatus.UNAUTHORIZED,
+                    "SECURITY-401-003",
+                    "Authentication required"
+            );
+        }
 
         Order order;
         boolean isCreate = request.id() == null;

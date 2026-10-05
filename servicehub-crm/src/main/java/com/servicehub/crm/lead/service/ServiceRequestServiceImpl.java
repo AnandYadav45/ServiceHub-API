@@ -1,5 +1,7 @@
-package com.servicehub.crm.lead.service.Impl;
+package com.servicehub.crm.lead.service;
 
+import com.servicehub.common.exception.UnauthorizedException;
+import com.servicehub.common.security.CurrentUser;
 import com.servicehub.common.util.CodeGeneratorUtil;
 import com.servicehub.common.exception.ResourceNotFoundException;
 import com.servicehub.crm.catalog.entity.SubCategory;
@@ -11,12 +13,10 @@ import com.servicehub.crm.lead.entity.ServiceRequest;
 import com.servicehub.crm.lead.enums.RequestStatus;
 import com.servicehub.crm.lead.repository.AddressRepository;
 import com.servicehub.crm.lead.repository.ServiceRequestRepository;
-import com.servicehub.crm.lead.service.ServiceRequestService;
 import com.servicehub.crm.mapper.ServiceRequestMapper;
 import com.servicehub.crm.vendor.entity.Vendor;
 import com.servicehub.crm.vendor.repository.VendorRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,7 +41,15 @@ public class ServiceRequestServiceImpl implements ServiceRequestService {
     @Override
     @Transactional
     public ServiceRequestResponse save(ServiceRequestSaveRequest request) {
-        Long currentUserId = (Long) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Long currentUserId =  CurrentUser.getUserId();
+
+        if (currentUserId == null) {
+            throw new UnauthorizedException(
+                    HttpStatus.UNAUTHORIZED,
+                    "SECURITY-401-003",
+                    "Authentication required"
+            );
+        }
 
         // Required relation
         SubCategory subCategory = subCategoryRepository.findById(request.subCategoryId())

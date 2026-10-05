@@ -1,6 +1,6 @@
 package com.servicehub.common.filter;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.servicehub.common.dto.ApiResponse;
 import com.servicehub.common.security.AuthenticatedUser;
 import com.servicehub.common.security.jwt.JwtTokenProvider;

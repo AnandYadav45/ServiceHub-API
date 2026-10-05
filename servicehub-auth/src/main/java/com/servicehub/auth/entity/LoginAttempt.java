@@ -48,6 +48,7 @@ public class LoginAttempt extends BaseEntity {
     )
     private LoginAttemptType attemptType;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean success = false;
 
@@ -55,9 +56,6 @@ public class LoginAttempt extends BaseEntity {
     @Column(name = "failure_reason", length = 500)
     private String failureReason;
 
-    /**
-     * PostgreSQL INET is mapped to String in Java.
-     */
     @Size(max = 45, message = "IP address is invalid")
     @Column(name = "ip_address", length = 45)
     private String ipAddress;

@@ -8,6 +8,8 @@ import com.servicehub.amc.enums.AmcStatus;
 import com.servicehub.amc.mapper.AmcSubscriptionMapper;
 import com.servicehub.amc.repository.AmcPlanRepository;
 import com.servicehub.amc.repository.AmcSubscriptionRepository;
+import com.servicehub.common.exception.UnauthorizedException;
+import com.servicehub.common.security.CurrentUser;
 import com.servicehub.common.util.CodeGeneratorUtil;
 import com.servicehub.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -43,7 +45,14 @@ public class AmcSubscriptionServiceImpl implements AmcSubscriptionService {
     @Override
     @Transactional
     public AmcSubscriptionResponse save(AmcSubscriptionSaveRequest request) {
-        Long currentUserId = (Long) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        Long currentUserId =  CurrentUser.getUserId();
+        if (currentUserId == null) {
+            throw new UnauthorizedException(
+                    HttpStatus.UNAUTHORIZED,
+                    "SECURITY-401-003",
+                    "Authentication required"
+            );
+        }
 
         AmcPlan plan = amcPlanRepository.findById(request.amcPlanId())
                 .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "AMC-404-002", "AMC plan not found: " + request.amcPlanId()));

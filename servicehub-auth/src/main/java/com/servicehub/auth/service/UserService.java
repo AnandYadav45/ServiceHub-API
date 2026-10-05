@@ -9,10 +9,10 @@ public interface UserService {
 
     List<User> fetchUsers();
 
-    User fetchUsersById(Integer id);
+    User fetchUsersById(Long id);
 
     User saveOrUpdateUsers(UserDto userDto);
 
-    void deleteUserById(Integer id);
+    void deleteUserById(Long id);
 
 }

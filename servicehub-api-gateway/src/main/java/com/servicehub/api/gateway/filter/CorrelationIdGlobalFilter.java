@@ -16,13 +16,9 @@ import java.util.UUID;
 @Component
 public class CorrelationIdGlobalFilter implements WebFilter, Ordered {
 
-   // public static final String CORRELATION_ID_HEADER = "X-Correlation-ID";
-
     public static final String CORRELATION_ID_HEADER = "X-Correlation-ID";
     public static final String CORRELATION_ID_ATTRIBUTE =
             CorrelationIdGlobalFilter.class.getName() + ".correlationId";
-//    private static final Pattern VALID_CORRELATION_ID = Pattern.compile("^[A-Za-z0-9._-]{1,64}$");
-
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {

@@ -12,16 +12,16 @@ import java.util.List;
 @Repository
 public interface LoginAttemptRepository extends JpaRepository<LoginAttempt, Long> {
 
-    //Need to fix
-//    @Query(" select * from login_attempts order by created_at desc ")
-    List<LoginAttempt> findByUserIdOrderByCreatedAtDesc(Long userId);
-
-    List<LoginAttempt> findByUsernameOrIdentifierOrderByCreatedAtDesc(
-            String usernameOrIdentifier
-    );
-
-    long countByUserIdAndAttemptType(
-            Long userId,
-            LoginAttemptType attemptType
-    );
+//    //Need to fix
+////    @Query(" select * from login_attempts order by created_at desc ")
+//    List<LoginAttempt> findByUserIdOrderByCreatedAtDesc(Long userId);
+//
+//    List<LoginAttempt> findByUsernameOrIdentifierOrderByCreatedAtDesc(
+//            String usernameOrIdentifier
+//    );
+//
+//    long countByUserIdAndAttemptType(
+//            Long userId,
+//            LoginAttemptType attemptType
+//    );
 }

@@ -1,6 +1,6 @@
 package com.servicehub.api.gateway.filter;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.servicehub.api.gateway.helper.GatewayFilterOrder;
 import com.servicehub.common.dto.ApiError;
 import com.servicehub.common.dto.ApiResponse;

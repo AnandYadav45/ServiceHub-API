@@ -9,9 +9,11 @@ import com.servicehub.crm.catalog.repository.CategoryRepository;
 import com.servicehub.crm.catalog.repository.SubCategoryRepository;
 import com.servicehub.crm.mapper.SubCategoryMapper;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class SubCategoryServiceImpl implements SubCategoryService{
 
     private final SubCategoryRepository subCategoryRepository;

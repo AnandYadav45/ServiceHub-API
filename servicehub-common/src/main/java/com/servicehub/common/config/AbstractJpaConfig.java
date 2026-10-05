@@ -12,7 +12,7 @@ import javax.sql.DataSource;
 import java.util.Properties;
 
 @Configuration
-public abstract class AbstractJpaConfig {
+public abstract class   AbstractJpaConfig {
 
     protected abstract String getBasePackage();
     protected abstract String getSchema();

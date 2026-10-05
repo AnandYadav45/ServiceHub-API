@@ -28,7 +28,7 @@ public class OtpServiceImpl implements OtpService {
 
     @Override
     public String generateAndStore(String phoneNumber) {
-        String otp = String.format("%906d", RANDOM.nextInt(1000000));
+        String otp = String.format("%906d", RANDOM.nextInt(1_000_000));
         otpStore.put(phoneNumber, otp);
         attempts.invalidate(phoneNumber);
 

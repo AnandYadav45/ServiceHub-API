@@ -31,7 +31,7 @@ public class GatewayRequestLoggingFilter implements WebFilter, Ordered {
             Object correlationId = exchange.getAttribute(CorrelationIdGlobalFilter.CORRELATION_ID_ATTRIBUTE);
             HttpStatusCode status = exchange.getResponse().getStatusCode();
             String statusValue = status == null
-                    ? "UPSET"
+                    ? "UNKNOWN"
                     : String.valueOf(status.value());
                     log.info("correlationId={} method={} path={} " + "status={} durationMs={} signal={}",
                             correlationId,

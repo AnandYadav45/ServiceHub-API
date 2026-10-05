@@ -60,7 +60,9 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void register(RegisterRequest request) {
         User user = new User();
-        user.setName(request.fullName());
+
+        user.setFirstName(request.firstName());
+        user.setLastName(request.lastName());
         user.setActive(false);
         user.setPhoneNumber(request.phoneNumber());
         user.setEmail(request.email());

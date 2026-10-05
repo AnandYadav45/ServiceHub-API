@@ -11,8 +11,9 @@ public class CodeGeneratorUtil {
 
     public static String generate(String prefix){
         long timestampPart = Instant.now().toEpochMilli();
-        int randomPart = ThreadLocalRandom.current().nextInt(100, 999);
-        return String.format("%s-%06d%d", prefix,timestampPart,randomPart);
+        int randomPart = ThreadLocalRandom.current().nextInt(100, 1000);
+//        return String.format("%s-%06d%d", prefix,timestampPart,randomPart);
+        return prefix + "-" + timestampPart + randomPart;
     }
 
     public static void main(String[] args) throws Exception {

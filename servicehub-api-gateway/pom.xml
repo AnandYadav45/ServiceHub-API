@@ -15,100 +15,6 @@
 
     <name>API Gateway Module</name>
     <description>API Gateway Module</description>
-
-<!--    <dependencies>-->
-
-<!--&lt;!&ndash;        &lt;!&ndash; Common module &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;        <dependency>&ndash;&gt;-->
-<!--&lt;!&ndash;            <groupId>com.servicehub</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <artifactId>servicehub-common</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <exclusions>&ndash;&gt;-->
-
-<!--&lt;!&ndash;                &lt;!&ndash; Gateway does not use JPA &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;                <exclusion>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <groupId>org.springframework.boot</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <artifactId>spring-boot-starter-data-jpa</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;                </exclusion>&ndash;&gt;-->
-
-<!--&lt;!&ndash;                &lt;!&ndash; Gateway uses Spring Cloud Gateway instead of Spring MVC &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;                <exclusion>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <groupId>org.springframework.boot</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <artifactId>spring-boot-starter-web</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;                </exclusion>&ndash;&gt;-->
-
-<!--&lt;!&ndash;                &lt;!&ndash; Gateway provides its own WebFlux dependency &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;                <exclusion>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <groupId>org.springframework.boot</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <artifactId>spring-boot-starter-webflux</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;                </exclusion>&ndash;&gt;-->
-
-<!--&lt;!&ndash;            </exclusions>&ndash;&gt;-->
-<!--&lt;!&ndash;        </dependency>&ndash;&gt;-->
-
-<!--&lt;!&ndash;        &lt;!&ndash; Spring Cloud Gateway &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;        <dependency>&ndash;&gt;-->
-<!--&lt;!&ndash;            <groupId>org.springframework.cloud</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;        </dependency>&ndash;&gt;-->
-
-<!--&lt;!&ndash;        &lt;!&ndash; Jackson &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;        <dependency>&ndash;&gt;-->
-<!--&lt;!&ndash;            <groupId>com.fasterxml.jackson.core</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <artifactId>jackson-databind</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;        </dependency>&ndash;&gt;-->
-
-<!--&lt;!&ndash;        <dependency>&ndash;&gt;-->
-<!--&lt;!&ndash;            <groupId>org.springframework.boot</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <artifactId>spring-boot-starter-json</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;        </dependency>&ndash;&gt;-->
-
-<!--&lt;!&ndash;        <dependency>&ndash;&gt;-->
-<!--&lt;!&ndash;            <groupId>com.fasterxml.jackson.datatype</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <artifactId>jackson-datatype-jsr310</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;        </dependency>&ndash;&gt;-->
-
-<!--&lt;!&ndash;        &lt;!&ndash; Lombok &ndash;&gt;&ndash;&gt;-->
-<!--&lt;!&ndash;        <dependency>&ndash;&gt;-->
-<!--&lt;!&ndash;            <groupId>org.projectlombok</groupId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <artifactId>lombok</artifactId>&ndash;&gt;-->
-<!--&lt;!&ndash;            <scope>provided</scope>&ndash;&gt;-->
-<!--&lt;!&ndash;        </dependency>&ndash;&gt;-->
-
-
-<!--        <dependency>-->
-<!--            <groupId>com.servicehub</groupId>-->
-<!--            <artifactId>servicehub-common-core</artifactId>-->
-<!--        </dependency>-->
-
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.cloud</groupId>-->
-<!--            <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>-->
-<!--        </dependency>-->
-
-<!--      <dependency>-->
-<!--          <groupId>org.springframework</groupId>-->
-<!--          <artifactId>spring-webflux</artifactId>-->
-<!--      </dependency>-->
-
-<!--      <dependency>-->
-<!--          <groupId>io.projectreactor.netty</groupId>-->
-<!--          <artifactId>reactor-netty-http</artifactId>-->
-<!--      </dependency>-->
-
-<!--        &lt;!&ndash; RateLimitGlobalFilter uses Caffeine directly — declared here now, not inherited from common &ndash;&gt;-->
-<!--        <dependency>-->
-<!--            <groupId>com.github.ben-manes.caffeine</groupId>-->
-<!--            <artifactId>caffeine</artifactId>-->
-<!--        </dependency>-->
-
-<!--        <dependency>-->
-<!--            <groupId>org.projectlombok</groupId>-->
-<!--            <artifactId>lombok</artifactId>-->
-<!--            <scope>provided</scope>-->
-<!--        </dependency>-->
-
-<!--    </dependencies>-->
-
     <dependencies>
 
         <!-- Shared DTOs, JWT provider and common utilities -->
@@ -122,13 +28,6 @@
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
         </dependency>
-
-        <!-- Redis-backed distributed rate limiting -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-redis-reactive</artifactId>
-        </dependency>
-
         <!-- Circuit breaker integration for Spring Cloud Gateway -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>

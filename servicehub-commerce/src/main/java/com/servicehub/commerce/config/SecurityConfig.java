@@ -44,12 +44,4 @@ public class SecurityConfig {
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
-
-    // stop the servlet container from also registering the filter
-    @Bean
-    FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter f) {
-        var reg = new FilterRegistrationBean<>(f);
-        reg.setEnabled(false);
-        return reg;
-    }
 }

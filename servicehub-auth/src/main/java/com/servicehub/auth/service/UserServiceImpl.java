@@ -26,7 +26,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public User fetchUsersById(Integer id) {
+    public User fetchUsersById(Long id) {
         return null;
     }
 
@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public void deleteUserById(Integer id) {
+    public void deleteUserById(Long id) {
 
     }
 }

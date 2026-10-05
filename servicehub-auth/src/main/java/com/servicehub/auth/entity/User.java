@@ -18,8 +18,12 @@ import lombok.*;
 public class User extends BaseEntity {
 
     @NotNull(message = "Name can't be null")
-    @Column(name = "name",length = 150, nullable = false)
-    private String name;
+    @Column(name = "first_name",length = 150, nullable = false)
+    private String firstName;
+
+    @NotNull(message = "LastName can't be null")
+    @Column(name = "last_name",length = 150, nullable = true)
+    private String lastName;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "user_role", nullable = false)
@@ -36,4 +40,7 @@ public class User extends BaseEntity {
 
     @Column(name = "is_active", nullable = false)
     private boolean isActive= true;
+
+    @Transient
+    private String fullName;
 }

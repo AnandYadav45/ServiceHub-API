@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/admin//subcategories")
+@RequestMapping("/api/v1/admin/subcategories")
 @PreAuthorize("hasRole('ADMIN')")
 public class SubCategoryController {
     private final SubCategoryService subCategoryService;

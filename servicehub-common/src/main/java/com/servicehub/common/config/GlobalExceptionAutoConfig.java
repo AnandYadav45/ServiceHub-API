@@ -20,7 +20,8 @@ public class GlobalExceptionAutoConfig {
         return new GlobalExceptionHandler();
     }
 
-    public FilterRegistrationBean<RequestLoggingFilter> requestLoggingFilterRegistrationBean(){
+    @Bean
+    public FilterRegistrationBean<RequestLoggingFilter> requestLoggingFilterRegistrationBean() {
         FilterRegistrationBean<RequestLoggingFilter> registration = new FilterRegistrationBean<>();
         registration.setFilter(new RequestLoggingFilter());
         registration.setOrder(Ordered.HIGHEST_PRECEDENCE + 1);

@@ -6,4 +6,3 @@ com.servicehub.common.config.JpaAuditingAutoConfig
 com.servicehub.common.config.JwtSecurityAutoConfig
 com.servicehub.common.config.RestClientAutoConfiguration
 com.servicehub.common.config.CaffeineCacheConfig
-com.servicehub.common.config.JacksonConfig
