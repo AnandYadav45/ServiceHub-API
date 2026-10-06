@@ -32,9 +32,9 @@ public class Address extends BaseEntity {
     @Column(name = "pin_code", nullable = false, length = 10)
     private String pinCode;
 
-    @Column(name = "latitude", precision = 10, scale = 8)
+    @Column(name = "latitude", length = 25)
     private Double latitude;
 
-    @Column(name = "longitude", precision = 11, scale = 8)
+    @Column(name = "longitude", length = 25)
     private Double longitude;
 }

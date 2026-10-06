@@ -137,6 +137,27 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(FieldConflictException.class)
+    public ResponseEntity<ApiResponse<Void>> handleFieldConflict(
+            FieldConflictException ex,
+            HttpServletRequest request) {
+
+        log.warn(
+                "Field conflict on {} [code={}, details={}]",
+                request.getRequestURI(),
+                ex.getErrorCode(),
+                ex.getDetails()
+        );
+
+        return build(
+                HttpStatus.CONFLICT,
+                ex.getErrorCode(),
+                ex.getMessage(),
+                ex.getDetails()
+        );
+    }
+
+
 
     private ResponseEntity<ApiResponse<Void>> build(HttpStatus status, String code, String message,
                                                     List<ApiError.FieldError> details) {

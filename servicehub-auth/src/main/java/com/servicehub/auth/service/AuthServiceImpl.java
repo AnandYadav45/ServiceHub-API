@@ -58,7 +58,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional
-    public void register(RegisterRequest request) {
+    public void register(UserSaveRequest request) {
         User user = new User();
 
         user.setFirstName(request.firstName());
