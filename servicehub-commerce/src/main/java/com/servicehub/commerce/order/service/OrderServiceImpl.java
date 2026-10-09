@@ -14,6 +14,7 @@ import com.servicehub.common.security.CurrentUser;
 import com.servicehub.common.util.CodeGeneratorUtil;
 import com.servicehub.common.exception.BusinessValidationException;
 import com.servicehub.common.exception.ResourceNotFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Service
 public class OrderServiceImpl implements OrderService{
     private final OrderRepository orderRepository;
@@ -38,28 +40,29 @@ public class OrderServiceImpl implements OrderService{
 
     @Override
     @Transactional
-    public OrderResponse save(OrderSaveRequest request) {
+    public OrderResponse createOrUpdate(OrderSaveRequest request) {
         Long currentUserId =  CurrentUser.getUserId();
         if (currentUserId == null) {
+            log.error("Current user id is null, Unauthorized Exception");
             throw new UnauthorizedException(
                     HttpStatus.UNAUTHORIZED,
                     "SECURITY-401-003",
                     "Authentication required"
             );
         }
-
         Order order;
         boolean isCreate = request.id() == null;
-
         if (isCreate) {
+            log.info("Creating new order !!!");
             order = new Order();
             order.setCustomerId(currentUserId);
             order.setOrderCode(CodeGeneratorUtil.generate("ORD"));
             order.setStatus(OrderStatus.PENDING);
         } else {
+            log.info("Updating existing order of OrderId: {}", request.id());
             order = orderRepository.findById(request.id())
-                    .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "COMMERCE-404-002", "Order not found: " + request.id()));
-            order.getItems().clear();   // orphanRemoval on the entity turns this into real DELETEs for the old rows
+                    .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "COMMERCE-404-002", "Order does not exist with orderId: " + request.id()));
+          //  order.getItems().clear();   // orphanRemoval on the entity turns this into real DELETEs for the old rows
         }
 
         order.setDeliveryAddressId(request.deliveryAddressId());
@@ -68,6 +71,7 @@ public class OrderServiceImpl implements OrderService{
         BigDecimal total = BigDecimal.ZERO;
 
         for (OrderSaveRequest.OrderItemRequest itemRequest : request.items()) {
+            log.info("Order request for ");
             Product product = productRepository.findById(itemRequest.productId())
                     .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "COMMERCE-404-001", "Product not found: " + itemRequest.productId()));
 

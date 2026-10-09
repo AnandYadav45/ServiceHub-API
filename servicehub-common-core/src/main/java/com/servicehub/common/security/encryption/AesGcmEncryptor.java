@@ -12,7 +12,7 @@ import java.util.Base64;
 
 public class AesGcmEncryptor {
 
-    private static final String ALGORITHM = "AES/GCM/NoPadding";
+    private static final String ALGORITHM = "AES/GCM/NoPadding"; //symmetric encryption
     private static final int GCM_IV_LENGTH_BYTES = 12;    // 96-bit nonce — the size GCM is designed for
     private static final int GCM_TAG_LENGTH_BITS = 128;   // authentication tag — this is what detects tampering
 

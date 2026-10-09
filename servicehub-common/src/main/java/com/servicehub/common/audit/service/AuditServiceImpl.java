@@ -1,6 +1,6 @@
 package com.servicehub.common.audit.service;
 
-import com.servicehub.common.audit.AuditEventRequest;
+import com.servicehub.common.dto.AuditEventRequest;
 import com.servicehub.common.audit.entity.AuditEvent;
 import com.servicehub.common.audit.repository.AuditEventRepository;
 import org.springframework.scheduling.annotation.Async;

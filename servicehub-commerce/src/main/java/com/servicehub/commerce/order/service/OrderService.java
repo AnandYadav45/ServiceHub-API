@@ -5,5 +5,5 @@ import com.servicehub.commerce.order.dto.OrderSaveRequest;
 
 public interface OrderService {
 
-    OrderResponse save(OrderSaveRequest request);
+    OrderResponse createOrUpdate(OrderSaveRequest request);
 }

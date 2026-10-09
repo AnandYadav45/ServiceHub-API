@@ -33,14 +33,15 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
         this.objectMapper = objectMapper;
     }
 
-    private static final Set<String> PUBLIC_PATH_PREFIXES =
-            Set.of(
-                    "/api/v1/auth/register",
-                    "/api/v1/auth/login",
-                    "/api/v1/auth/forgot-password",
-                    "/api/v1/auth/reset-password",
-                    "/api/v1/auth/refresh"
-            );
+    // Exact public endpoints.
+    private static final Set<String> PUBLIC_EXACT_PATHS = Set.of(
+            "/api/v1/auth/register",
+            "/api/v1/auth/login",
+            "/api/v1/auth/forgot-password",
+            "/api/v1/auth/reset-password",
+            "/api/v1/auth/refresh",
+            "/swagger-ui.html"
+    );
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
@@ -84,7 +85,7 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
 
         // Authentication endpoints are public only for POST.
         if (HttpMethod.POST.equals(method)
-                && PUBLIC_PATH_PREFIXES.contains(path)) {
+                && PUBLIC_EXACT_PATHS.contains(path)) {
             return true;
         }
 
@@ -92,6 +93,15 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
         if (HttpMethod.POST.equals(method)
                 && (path.equals("/api/v1/auth/otp")
                 || path.startsWith("/api/v1/auth/otp/"))) {
+            return true;
+        }
+
+        // Swagger UI and OpenAPI documentation
+        if (HttpMethod.GET.equals(method)
+                && (path.equals("/swagger-ui.html")
+                || path.startsWith("/swagger-ui/")
+                || path.equals("/v3/api-docs")
+                || path.startsWith("/v3/api-docs/"))) {
             return true;
         }
 
@@ -127,30 +137,6 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
         return response.writeWith(Mono.just(buffer));
     }
 
-
-
-//    @Override
-//    public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
-//        // Public Path skipped
-//        String path = exchange.getRequest().getURI().getPath();
-//        for(String prefix : PUBLIC_PATH_PREFIXES){
-//            if(path.startsWith(prefix)){
-//                return chain.filter(exchange);
-//            }
-//        }
-//        String header = exchange.getRequest().getHeaders().getFirst("Authorization");
-//        if(header == null || !header.startsWith("Bearer ")){
-//            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
-//            return exchange.getResponse().setComplete();
-//        }
-//        try {
-//            jwtTokenProvider.parseClaims(header.substring(7));
-//        } catch (Exception e) {
-//            exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
-//            return exchange.getResponse().setComplete();
-//        }
-//        return chain.filter(exchange);
-//    }
 
     @Override
     public int getOrder() {

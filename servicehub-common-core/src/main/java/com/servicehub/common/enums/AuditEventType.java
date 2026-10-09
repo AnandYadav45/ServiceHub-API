@@ -1,4 +1,4 @@
-package com.servicehub.common.audit;
+package com.servicehub.common.enums;
 
 public enum AuditEventType {
     AUTHENTICATION,

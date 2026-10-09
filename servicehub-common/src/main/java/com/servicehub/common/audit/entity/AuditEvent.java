@@ -1,7 +1,7 @@
 package com.servicehub.common.audit.entity;
 
-import com.servicehub.common.audit.AuditAction;
-import com.servicehub.common.audit.AuditEventType;
+import com.servicehub.common.enums.AuditAction;
+import com.servicehub.common.enums.AuditEventType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

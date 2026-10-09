@@ -1,4 +1,7 @@
-package com.servicehub.common.audit;
+package com.servicehub.common.dto;
+
+import com.servicehub.common.enums.AuditAction;
+import com.servicehub.common.enums.AuditEventType;
 
 public record AuditEventRequest(
         AuditEventType eventType,

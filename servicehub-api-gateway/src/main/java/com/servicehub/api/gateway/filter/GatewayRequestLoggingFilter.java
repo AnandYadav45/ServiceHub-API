@@ -33,7 +33,7 @@ public class GatewayRequestLoggingFilter implements WebFilter, Ordered {
             String statusValue = status == null
                     ? "UNKNOWN"
                     : String.valueOf(status.value());
-                    log.info("correlationId={} method={} path={} " + "status={} durationMs={} signal={}",
+                    log.info("correlationId={} method={} path={} " + "status={}ms durationMs={} signal={}",
                             correlationId,
                             exchange.getRequest().getMethod(),
                             path,

@@ -1,6 +1,6 @@
 package com.servicehub.common.audit.service;
 
-import com.servicehub.common.audit.AuditEventRequest;
+import com.servicehub.common.dto.AuditEventRequest;
 
 public interface AuditService {
 

@@ -36,7 +36,7 @@ public class AmcPlanServiceImpl implements AmcPlanService {
     }
 
     @Override
-    @Transactional
+    @Transactional()
     public AmcPlanResponse save(AmcPlanSaveRequest request) {
         AmcPlan amcPlan;
         if (request.id() != null) {
