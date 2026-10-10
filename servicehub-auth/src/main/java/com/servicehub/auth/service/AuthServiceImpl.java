@@ -93,7 +93,7 @@ public class AuthServiceImpl implements AuthService {
     public void forgotPassword(ForgotPasswordRequest request) {
         userRepository.findByPhoneNumber(request.phoneNumber())
                 .ifPresent(user -> {
-                    String otp = otpService.generateAndStore(request.phoneNumber());
+                    String otp = otpService.generateOtp(request.phoneNumber());
                     // Here Call the Otp Send service
                 });
 
@@ -102,7 +102,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
-        if(!otpService.verify(request.phoneNumber(), request.otp())){
+        if(!otpService.verifyOtp(request.phoneNumber(), request.otp())){
             throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-400-001", "Invalid or expired OTP");
         }
         User user = userRepository.findByPhoneNumber(request.phoneNumber())
@@ -114,7 +114,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public AuthResponse verifyOtp(OtpVerifyRequest request) {
-        if (!otpService.verify(request.phoneNumber(), request.otp())) {
+        if (!otpService.verifyOtp(request.phoneNumber(), request.otp())) {
             throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-400-001", "Invalid or expired OTP");
         }
 

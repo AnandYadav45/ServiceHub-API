@@ -27,7 +27,7 @@ public class OtpServiceImpl implements OtpService {
 
 
     @Override
-    public String generateAndStore(String phoneNumber) {
+    public String generateOtp(String phoneNumber) {
         String otp = String.format("%906d", RANDOM.nextInt(1_000_000));
         otpStore.put(phoneNumber, otp);
         attempts.invalidate(phoneNumber);
@@ -36,7 +36,7 @@ public class OtpServiceImpl implements OtpService {
     }
 
     @Override
-    public boolean verify(String phoneNumber, String otp) {
+    public boolean verifyOtp(String phoneNumber, String otp) {
         String stored = otpStore.getIfPresent(phoneNumber);
         if (stored == null || otp == null) {
             return false;

@@ -10,7 +10,7 @@ import org.springframework.core.Ordered;
 
 @AutoConfiguration
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET) // gateway is reactive, skip it there
-public class CorrelationIdAutoConfig {
+public class CorrelationIdConfig {
 
     @Bean
     @ConditionalOnMissingBean(name = "correlationIdFilterRegistration")

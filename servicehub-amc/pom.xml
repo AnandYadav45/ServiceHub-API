@@ -48,6 +48,7 @@
     </dependencies>
 
     <build>
+        <finalName>jdk21-servicehub-amc</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

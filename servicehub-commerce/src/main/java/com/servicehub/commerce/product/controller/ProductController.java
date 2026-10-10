@@ -1,6 +1,7 @@
 package com.servicehub.commerce.product.controller;
 
 
+import com.servicehub.commerce.restClient.VendorValidator;
 import com.servicehub.common.dto.ApiResponse;
 import com.servicehub.commerce.product.dto.ProductResponse;
 import com.servicehub.commerce.product.dto.ProductSaveRequest;
@@ -22,14 +23,17 @@ import org.springframework.web.bind.annotation.*;
 public class ProductController {
 
     private final ProductService productService;
+    private final VendorValidator vendorValidator;
 
-    public ProductController(ProductService productService) {
+    public ProductController(ProductService productService, VendorValidator vendorValidator) {
         this.productService = productService;
+        this.vendorValidator = vendorValidator;
     }
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<ApiResponse<ProductResponse>> save(@Valid @RequestBody ProductSaveRequest request) {
+        vendorValidator.assertActiveVendor(request.vendorId());
         ProductResponse response = productService.save(request);
         HttpStatus status = request.id() == null ? HttpStatus.CREATED : HttpStatus.OK;
         return ResponseEntity.status(status).body(ApiResponse.success(response));

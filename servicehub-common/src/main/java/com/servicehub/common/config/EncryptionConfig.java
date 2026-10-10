@@ -11,7 +11,7 @@ import org.springframework.core.Ordered;
 
 @AutoConfiguration
 @ConditionalOnProperty(prefix = "app.encryption", name = "enabled", havingValue = "true", matchIfMissing = false)
-public class EncryptionAutoConfig {
+public class EncryptionConfig {
 
     @Bean
     public AesGcmEncryptor aesGcmEncryptor(@Value("${app.encryption.key}") String base64Key) {

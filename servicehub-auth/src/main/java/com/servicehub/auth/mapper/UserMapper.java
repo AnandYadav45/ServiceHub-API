@@ -20,6 +20,9 @@ public interface UserMapper {
     @Mapping(target = "createdBy", ignore = true)
     @Mapping(target = "updatedBy", ignore = true)
     @Mapping(target = "version", ignore = true)
+    @Mapping(target = "role", ignore = true)
+    @Mapping(target = "fullName", ignore = true)
+    @Mapping(target = "active", source = "isActive")
     User toEntity(UserSaveRequest request);
 
     @Mapping(target = "id", ignore = true)
@@ -29,6 +32,9 @@ public interface UserMapper {
     @Mapping(target = "createdBy", ignore = true)
     @Mapping(target = "updatedBy", ignore = true)
     @Mapping(target = "version", ignore = true)
+    @Mapping(target = "role", ignore = true)
+    @Mapping(target = "fullName", ignore = true)
+    @Mapping(target = "active", source = "isActive")
     void updateEntityFromRequest(
             UserSaveRequest request,
             @MappingTarget User user

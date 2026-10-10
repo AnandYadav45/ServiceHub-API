@@ -1,7 +1,7 @@
 package com.servicehub.auth.service;
 
 public interface OtpService {
-    String generateAndStore(String phoneNumber);
-    boolean verify(String phoneNumber, String otp);
+    String generateOtp(String phoneNumber);
+    boolean verifyOtp(String phoneNumber, String otp);
 
 }

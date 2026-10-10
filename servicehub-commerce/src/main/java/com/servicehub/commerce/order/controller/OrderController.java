@@ -24,7 +24,7 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<OrderResponse>> save(@Valid @RequestBody OrderSaveRequest request) {
-        OrderResponse response = orderService.save(request);
+        OrderResponse response = orderService.createOrUpdate(request);
         HttpStatus status = request.id() == null ? HttpStatus.CREATED : HttpStatus.OK;
         return ResponseEntity.status(status).body(ApiResponse.success(response));
     }

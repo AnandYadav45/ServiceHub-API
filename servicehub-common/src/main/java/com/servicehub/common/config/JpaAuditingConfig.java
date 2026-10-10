@@ -7,16 +7,13 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.Optional;
 
 @AutoConfiguration
 @ConditionalOnClass(AuditorAware.class)
 @EnableJpaAuditing(auditorAwareRef = "auditorAware")
-public class JpaAuditingAutoConfig {
+public class JpaAuditingConfig {
 
 //    @Bean
 //    @ConditionalOnMissingBean(name = "auditorAware")

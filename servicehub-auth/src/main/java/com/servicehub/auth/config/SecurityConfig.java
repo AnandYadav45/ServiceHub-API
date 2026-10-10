@@ -47,6 +47,7 @@ public class SecurityConfig {
                                     "/api/v1/auth/forgot-password",
                                 "/api/v1/auth/otp/**",
                                 "/api/v1/auth/test").permitAll()
+                        .requestMatchers("/api/v1/auth/user/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(authenticationEntryPoint)

@@ -23,7 +23,7 @@ import org.springframework.security.web.SecurityFilterChain;
         SecurityFilterChain.class,
         ObjectMapper.class
 })
-public class JwtSecurityAutoConfig {
+public class JwtSecurityConfig {
 
     @Bean
     @ConditionalOnMissingBean
