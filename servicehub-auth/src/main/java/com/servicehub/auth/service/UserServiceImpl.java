@@ -10,6 +10,8 @@ import com.servicehub.common.exception.FieldConflictException;
 import com.servicehub.common.exception.ResourceNotFoundException;
 import com.servicehub.common.exception.ServiceHubException;
 import org.apache.coyote.BadRequestException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -35,12 +37,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<UserDto> fetchUsers() {
-        List<User> users = userRepository.findAll();
-        return  users
-                .stream()
-                .map(userMapper::toUser)
-                .toList();
+    public Page<UserDto> fetchUsers(Pageable pageable) {
+        Page<User> users = userRepository.findAll(pageable);
+        return users.map(userMapper::toUser);
 
     }
 
@@ -97,12 +96,11 @@ public class UserServiceImpl implements UserService {
                        "PASSWORD_REQUIRED",
                        "Password is required when creating a user"
                );
-
             }
             user = userMapper.toEntity(request);
 
             user.setPassword(passwordEncoder.encode(request.password()));
-            user.setActive(request.isActive());
+            user.setActive(false);
 
         }
 

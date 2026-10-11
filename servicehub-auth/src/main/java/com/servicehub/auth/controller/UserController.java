@@ -3,7 +3,13 @@ package com.servicehub.auth.controller;
 import com.servicehub.auth.dto.UserDto;
 import com.servicehub.auth.dto.UserSaveRequest;
 import com.servicehub.auth.service.UserService;
+import com.servicehub.common.dto.ApiResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,14 +25,15 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserDto> getAllUsers() {
-        return userService.fetchUsers();
+    public ResponseEntity<ApiResponse<Page<UserDto>>> getAllUsers(@PageableDefault(
+            page = 0, size = 10, sort = "id",direction = Sort.Direction.DESC) Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.success(userService.fetchUsers(pageable)));
 
     }
 
     @GetMapping("/{id}")
-    public UserDto getUserById(@PathVariable Long id){
-        return userService.fetchUsersById(id);
+    public ResponseEntity<UserDto> getUserById(@PathVariable Long id){
+        return ResponseEntity.ok(userService.fetchUsersById(id));
     }
 
 

@@ -6,6 +6,8 @@ import com.servicehub.amc.dto.AmcSubscriptionSaveRequest;
 import com.servicehub.amc.service.AmcSubscriptionService;
 import com.servicehub.common.dto.ApiResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -24,8 +26,8 @@ public class AmcSubscriptionController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<AmcSubscriptionResponse>>> getAllSubscriptions(){
-        return ResponseEntity.ok(ApiResponse.success(subscriptionService.findAll()));
+    public ResponseEntity<ApiResponse<Page<AmcSubscriptionResponse>>> getAllSubscriptions(Pageable pageable){
+        return ResponseEntity.ok(ApiResponse.success(subscriptionService.findAll(pageable)));
     }
 
     @PostMapping(

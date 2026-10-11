@@ -12,6 +12,8 @@ import com.servicehub.common.exception.UnauthorizedException;
 import com.servicehub.common.security.CurrentUser;
 import com.servicehub.common.util.CodeGeneratorUtil;
 import com.servicehub.common.exception.ResourceNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -35,11 +37,14 @@ public class AmcSubscriptionServiceImpl implements AmcSubscriptionService {
 
 
     @Override
-    public List<AmcSubscriptionResponse> findAll() {
-        return subscriptionRepository.findAll()
-                .stream()
-                .map(subscriptionMapper::toResponse)
-                .toList();
+    @Transactional(readOnly = true)
+    public Page<AmcSubscriptionResponse> findAll(Pageable pageable) {
+        boolean admin = "ROLE_ADMIN".equals(CurrentUser.getRole());
+        Page<AmcSubscription> page =
+                admin
+                ? subscriptionRepository.findAll(pageable)
+                : subscriptionRepository.findByCustomerId(CurrentUser.getUserId(),pageable);
+        return page.map(subscriptionMapper::toResponse);
     }
 
     @Override

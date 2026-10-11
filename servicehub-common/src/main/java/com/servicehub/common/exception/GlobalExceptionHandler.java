@@ -12,7 +12,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.transaction.CannotCreateTransactionException;
+import org.springframework.transaction.TransactionTimedOutException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -105,15 +108,26 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.FORBIDDEN, "SECURITY-403-001", "Access denied", null);
     }
 
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ResponseEntity<ApiResponse<Void>> handleOptimisticLock(ObjectOptimisticLockingFailureException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.error(
+                new ApiError("COMMON-409-002", "The record was changed by someone else, please retry", null)));
+    }
+
+    @ExceptionHandler({CannotCreateTransactionException.class, TransactionTimedOutException.class})
+    public ResponseEntity<ApiResponse<Void>> handleDbBusy(Exception ex) {
+        log.warn("Database busy or transaction timed out: {}", ex.toString());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).header("Retry-After", "1").body(ApiResponse.error(
+                new ApiError("COMMON-503-001", "Service is busy, please retry shortly", null)));
+    }
+
     // The final safety net. NEVER leak ex.getMessage() or a stack trace to the client here —
     // log it in full, server-side, tied to the correlation ID; return a generic message plus
     // that same ID so a user/support can reference it without ever seeing internals.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleUnexpected(Exception ex, HttpServletRequest request) {
         String correlationId = MDC.get(CorrelationIdFilter.MDC_KEY);
-        log.error("Unhandled exception on {} [correlationId={}]",
-                request.getRequestURI(),
-                correlationId,ex
+        log.error("Unhandled exception on {} [correlationId={}]", request.getRequestURI(),correlationId,ex
         );
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "COMMON-500-001",
                 "An unexpected error occurred. Reference: " + correlationId, null);
@@ -121,43 +135,23 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DownstreamServiceException.class)
     public ResponseEntity<ApiResponse<Void>> handleDownstreamServiceException(DownstreamServiceException ex, HttpServletRequest request) {
-        log.error(
-                "Downstream call failed [errorCode={}, uri={}, message={}]",
-                ex.getErrorCode(),
-                request.getRequestURI(),
-                ex.getMessage(),
-                ex
+        log.error("Downstream call failed [errorCode={}, uri={}, message={}]",
+                ex.getErrorCode(),request.getRequestURI(),ex.getMessage(),ex
         );
-
-        return build(
-                ex.getHttpStatus(),
-                ex.getErrorCode(),
-                ex.getMessage(),
-                null
+        return build(  ex.getHttpStatus(), ex.getErrorCode(), ex.getMessage(),null
         );
     }
 
     @ExceptionHandler(FieldConflictException.class)
     public ResponseEntity<ApiResponse<Void>> handleFieldConflict(
-            FieldConflictException ex,
-            HttpServletRequest request) {
-
-        log.warn(
-                "Field conflict on {} [code={}, details={}]",
-                request.getRequestURI(),
-                ex.getErrorCode(),
-                ex.getDetails()
+            FieldConflictException ex, HttpServletRequest request) {
+        log.warn("Field conflict on {} [code={}, details={}]",
+                request.getRequestURI(), ex.getErrorCode(),ex.getDetails()
         );
-
-        return build(
-                HttpStatus.CONFLICT,
-                ex.getErrorCode(),
-                ex.getMessage(),
-                ex.getDetails()
+        return build(HttpStatus.CONFLICT,
+                ex.getErrorCode(), ex.getMessage(), ex.getDetails()
         );
     }
-
-
 
     private ResponseEntity<ApiResponse<Void>> build(HttpStatus status, String code, String message,
                                                     List<ApiError.FieldError> details) {

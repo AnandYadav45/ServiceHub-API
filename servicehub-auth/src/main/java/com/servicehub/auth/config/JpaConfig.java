@@ -4,6 +4,7 @@ import com.servicehub.common.config.AbstractJpaConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
+import org.springframework.core.env.Environment;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 
 import javax.sql.DataSource;
@@ -16,7 +17,7 @@ public class JpaConfig extends AbstractJpaConfig {
     @Override
     @Bean
     @DependsOn("flyway")
-    public LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource dataSource) {
-        return super.entityManagerFactory(dataSource);
+    public LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource dataSource, Environment environment) {
+        return super.entityManagerFactory(dataSource, environment);
     }
 }

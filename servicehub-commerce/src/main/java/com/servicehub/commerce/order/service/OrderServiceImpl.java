@@ -37,7 +37,6 @@ public class OrderServiceImpl implements OrderService{
         this.orderMapper = orderMapper;
     }
 
-
     @Override
     @Transactional
     public OrderResponse createOrUpdate(OrderSaveRequest request) {
@@ -62,7 +61,10 @@ public class OrderServiceImpl implements OrderService{
             log.info("Updating existing order of OrderId: {}", request.id());
             order = orderRepository.findById(request.id())
                     .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "COMMERCE-404-002", "Order does not exist with orderId: " + request.id()));
-          //  order.getItems().clear();   // orphanRemoval on the entity turns this into real DELETEs for the old rows
+
+            if (!order.getCustomerId().equals(currentUserId)) {
+                throw new ResourceNotFoundException(HttpStatus.NOT_FOUND, "COMMERCE-404-002", "Order does not exist with orderId: " + request.id());
+            }
         }
 
         order.setDeliveryAddressId(request.deliveryAddressId());

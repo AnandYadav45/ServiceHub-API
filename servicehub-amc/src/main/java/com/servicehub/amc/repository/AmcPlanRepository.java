@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AmcPlanRepository extends JpaRepository<AmcPlan, Long> {
+
 }

@@ -21,12 +21,12 @@ public class DataSourceConfig {
                 .type(HikariDataSource.class)
                 .build();
 
-        dataSource.setMaximumPoolSize(5);
-        dataSource.setMinimumIdle(2);
-        dataSource.setConnectionTimeout(20000);
-        dataSource.setIdleTimeout(300000);
-        dataSource.setMaxLifetime(1200000);
-        dataSource.setLeakDetectionThreshold(30000);
+//        dataSource.setMaximumPoolSize(5);
+//        dataSource.setMinimumIdle(2);
+//        dataSource.setConnectionTimeout(20000);
+//        dataSource.setIdleTimeout(300000);
+//        dataSource.setMaxLifetime(1200000);
+//        dataSource.setLeakDetectionThreshold(30000);
 
         return dataSource;
     }

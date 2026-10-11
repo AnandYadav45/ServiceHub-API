@@ -6,8 +6,10 @@ import com.servicehub.auth.entity.User;
 import com.servicehub.auth.mapper.UserMapper;
 import com.servicehub.auth.repository.RefreshTokenRepository;
 import com.servicehub.auth.repository.UserRepository;
+import com.servicehub.common.dto.ApiError;
 import com.servicehub.common.enums.UserRole;
 import com.servicehub.common.exception.BusinessValidationException;
+import com.servicehub.common.exception.FieldConflictException;
 import com.servicehub.common.exception.ResourceNotFoundException;
 import com.servicehub.common.exception.UnauthorizedException;
 import com.servicehub.common.security.jwt.JwtTokenProvider;
@@ -21,6 +23,7 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
+import java.util.List;
 
 @Service
 public class AuthServiceImpl implements AuthService {
@@ -60,6 +63,33 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void register(UserSaveRequest request) {
         User user = new User();
+
+        userRepository.findByPhoneNumber(request.phoneNumber())
+                .ifPresent(existingUser ->{
+                    throw new FieldConflictException(
+                            "AUTH-409-001",
+                            "Phone number already exists",
+                            List.of(
+                                    new ApiError.FieldError(
+                                            "phoneNumber",
+                                            "Phone number already exists"
+                                    )
+                            )
+                    );
+                });
+        userRepository.findByEmail(request.email())
+                .ifPresent( existingUser -> {
+                    throw new FieldConflictException(
+                            "AUTH-409-002",
+                            "Email address already exists",
+                            List.of(
+                                    new ApiError.FieldError(
+                                            "Email Address",
+                                            "Email address already exists"
+                                    )
+                            )
+                    );
+                });
 
         user.setFirstName(request.firstName());
         user.setLastName(request.lastName());
@@ -230,4 +260,5 @@ public class AuthServiceImpl implements AuthService {
 
         return tokenValue;
     }
+
 }
