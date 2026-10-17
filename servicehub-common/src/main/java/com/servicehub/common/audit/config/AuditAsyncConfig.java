@@ -14,18 +14,14 @@ public class AuditAsyncConfig {
     @Bean(name = "auditTaskExecutor")
     public Executor auditTaskExecutor() {
 
-        ThreadPoolTaskExecutor executor =
-                new ThreadPoolTaskExecutor();
+        ThreadPoolTaskExecutor executor =  new ThreadPoolTaskExecutor();
 
         executor.setCorePoolSize(2);
         executor.setMaxPoolSize(5);
         executor.setQueueCapacity(1000);
-
-        executor.setThreadNamePrefix("audit-");
-
+        executor.setThreadNamePrefix("auditThread-");
         executor.setWaitForTasksToCompleteOnShutdown(true);
         executor.setAwaitTerminationSeconds(10);
-
         executor.initialize();
 
         return executor;

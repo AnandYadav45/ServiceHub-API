@@ -22,7 +22,18 @@ public final class ThrowableUtils {
     }
 
     public static boolean hasCause(Throwable ex, Class<? extends Throwable> type) {
-        return findCause(ex, type) != null;
+        Throwable current = ex;
+        while (current != null) {
+            if (type.isInstance(current)) {
+                return true;
+            }
+            Throwable next = current.getCause();
+            if (next == current) {
+                break;
+            }
+            current = next;
+        }
+        return false;
     }
 
     public static boolean hasAnyCause(Throwable ex, Collection<Class<? extends Throwable>> types) {

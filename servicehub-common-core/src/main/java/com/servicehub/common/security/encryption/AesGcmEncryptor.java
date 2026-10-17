@@ -64,4 +64,28 @@ public class AesGcmEncryptor {
             throw new IllegalStateException("Decryption failed — payload may be corrupted, tampered, or the key is wrong", e);
         }
     }
+
+    public static void main(String[] args) {
+        String secretKey = "8WT0wPcFBMsWgy0c1Nt3PwRXcuigXnAGI/xnyJLF2Jk=";
+        AesGcmEncryptor encryptor = new AesGcmEncryptor(secretKey);
+        String loginBody = """
+            {"phoneNumber":"9876543210","password":"password"}
+            """;
+
+        String encryptedBody =  encryptor.encrypt(loginBody);
+
+        System.out.println("Encrypted body:");
+        System.out.println(encryptedBody);
+
+      //  String decryptedBody = encryptor.decrypt(encryptedBody);
+        String decryptedBody2 = encryptor.decrypt("Hlx7Yvok+wOfBaatRqD0ajNy6O31HV9O32c84Adxx5LMQfFnPRLH/FP1x8/CLdcmIcqKxn9egFozhE4d49hhvrEUFRDI958UOwwY2tEbQtfSAXPkvoLm98xxHEAhXhaN43vziriv5sARanu/Yvz4roOot4AeYXx3m3XKQTvo98WnPajuUgqamY2yzxGXgLXQ1pbaMJYHMLx2yLxqfv76dpE2W7IPbCGnRA+1qY1bqat4s7tGXpT2SF1TOscYhLAnCuzogPiBCHHFisqbUTv2rd5ZwCihgEcKn0cU11toGzCxnwb7rokId+OYvUupCZF5RA0FHZ0JwaY7EtPydfwCYXTrsusn62I+xvZxSrIAzjEguR89Fy+i29m/NICpckKXKJx4hUTIR+WT3Od3aCWNUVfB1K+3bWFD6YDyWeieonX6Usd5G3RHsk4Ue43jYe438FvWT4hR7JNytBD2H+ESL3jJ72DyBbc1cCA8+1+xoDqDlC/Ej2VTkmf1op8DsOYHjYpZ1AqQZ7tGO+Cw86ElmHGEh14k8Bimx1BMzoSFu3d55bR1Cwr2BO7QEsbJ68tIevmdYTzLsdMSBDQfMwshvV1+0pLkotaw7I//PXbya0t9IjRJZw214v6haEB+PbHWQYBOWIg98nzy1uGBzl/j9CaJlgBKzmvaemLv10PPyeQ7elv2mIxSaTOcDdsL5lIjajmgX5XdyNqugbQ00v059Q==");
+
+        System.out.println("Decrypted body:");
+        System.out.println(decryptedBody2);
+
+
+
+
+
+    }
 }

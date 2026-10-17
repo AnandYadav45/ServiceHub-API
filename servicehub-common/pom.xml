@@ -97,6 +97,13 @@
               <groupId>com.github.ben-manes.caffeine</groupId>
               <artifactId>caffeine</artifactId>
           </dependency>
+          <dependency>
+              <groupId>com.github.ulisesbocchio</groupId>
+              <artifactId>jasypt-spring-boot-starter</artifactId>
+              <version>4.0.4</version>
+          </dependency>
+
+
 
         <!-- Lombok — used on shared DTOs/exceptions (@Getter, @Builder etc.) -->
         <dependency>

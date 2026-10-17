@@ -6,6 +6,8 @@ import com.servicehub.crm.catalog.dto.CategorySaveRequest;
 import com.servicehub.crm.catalog.entity.Category;
 import com.servicehub.crm.catalog.repository.CategoryRepository;
 import com.servicehub.crm.mapper.CategoryMapper;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,12 +27,15 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "categories")
     public List<CategoryResponse> findAll() {
         return List.of();
     }
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "categories", allEntries = true)
     public CategoryResponse save(CategorySaveRequest request) {
         Category category;
         if (request.id() != null) {

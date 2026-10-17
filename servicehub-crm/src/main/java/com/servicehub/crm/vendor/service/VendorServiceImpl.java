@@ -9,6 +9,7 @@ import com.servicehub.crm.vendor.repository.VendorRepository;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,6 +33,7 @@ public class VendorServiceImpl implements VendorService {
     // ---------- FETCH ----------
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "vendorSummaries", key = "#id")
     public VendorResponse getById(Long id) {
         Vendor vendor = vendorRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "CRM-404-001", "Vendor not found: " + id));

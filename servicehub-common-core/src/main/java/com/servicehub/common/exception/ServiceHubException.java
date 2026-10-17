@@ -13,5 +13,11 @@ public class ServiceHubException extends RuntimeException {
           this.httpStatus = httpStatus;
           this.errorCode = errorCode;
     }
+    public ServiceHubException(HttpStatus httpStatus,String errorCode,
+            String message, Throwable cause) {
+        super(message, cause);
+        this.httpStatus = httpStatus;
+        this.errorCode = errorCode;
+    }
 
 }

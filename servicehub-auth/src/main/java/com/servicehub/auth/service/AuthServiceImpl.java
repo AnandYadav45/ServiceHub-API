@@ -64,33 +64,33 @@ public class AuthServiceImpl implements AuthService {
     public void register(UserSaveRequest request) {
         User user = new User();
 
-        userRepository.findByPhoneNumber(request.phoneNumber())
-                .ifPresent(existingUser ->{
-                    throw new FieldConflictException(
-                            "AUTH-409-001",
-                            "Phone number already exists",
-                            List.of(
-                                    new ApiError.FieldError(
-                                            "phoneNumber",
-                                            "Phone number already exists"
-                                    )
-                            )
-                    );
-                });
-        userRepository.findByEmail(request.email())
-                .ifPresent( existingUser -> {
-                    throw new FieldConflictException(
-                            "AUTH-409-002",
-                            "Email address already exists",
-                            List.of(
-                                    new ApiError.FieldError(
-                                            "Email Address",
-                                            "Email address already exists"
-                                    )
-                            )
-                    );
-                });
-
+        List<Object[]> existingUsers =
+                userRepository.findExistingPhoneOrEmail(
+                        request.phoneNumber(),
+                        request.email()
+                );
+        for (Object[] existing : existingUsers) {
+            if (request.phoneNumber().equals(existing[0])) {
+                throw new FieldConflictException(
+                        "AUTH-409-001",
+                        "Phone number already exists",
+                        List.of(new ApiError.FieldError(
+                                "phoneNumber",
+                                "Phone number already exists"
+                        ))
+                );
+            }
+            if (request.email().equals(existing[1])) {
+                throw new FieldConflictException(
+                        "AUTH-409-002",
+                        "Email address already exists",
+                        List.of(new ApiError.FieldError(
+                                "email",
+                                "Email address already exists"
+                        ))
+                );
+            }
+        }
         user.setFirstName(request.firstName());
         user.setLastName(request.lastName());
         user.setActive(false);
@@ -133,7 +133,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
         if(!otpService.verifyOtp(request.phoneNumber(), request.otp())){
-            throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-400-001", "Invalid or expired OTP");
+            throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-005", "Invalid or expired OTP");
         }
         User user = userRepository.findByPhoneNumber(request.phoneNumber())
                 .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "AUTH-404-001", "User not found"));
@@ -145,7 +145,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public AuthResponse verifyOtp(OtpVerifyRequest request) {
         if (!otpService.verifyOtp(request.phoneNumber(), request.otp())) {
-            throw new BusinessValidationException(HttpStatus.UNAUTHORIZED, "AUTH-400-001", "Invalid or expired OTP");
+            throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-005", "Invalid or expired OTP");
         }
 
         User user = userRepository.findByPhoneNumber(request.phoneNumber())
@@ -162,7 +162,7 @@ public class AuthServiceImpl implements AuthService {
         RefreshToken storedToken = refreshTokenRepository.findByTokenAndRevokedFalse(request.refreshToken())
                 .orElseThrow(() -> new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-002", "Invalid refresh token"));
 
-        if (storedToken.getExpiresAt().isBefore(java.time.LocalDateTime.now())) {
+        if (!storedToken.getExpiresAt().isAfter(LocalDateTime.now())) {
             throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-003", "Refresh token expired");
         }
 
@@ -221,7 +221,7 @@ public class AuthServiceImpl implements AuthService {
     public Long validateAndGetUserId(String token) {
         RefreshToken refreshToken = refreshTokenRepository.findByTokenAndRevokedFalse(token)
                 .orElseThrow(() -> new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-002", "Invalid refresh token"));
-        if (refreshToken.getExpiresAt().isBefore(LocalDateTime.now())) {
+        if (!refreshToken.getExpiresAt().isAfter(LocalDateTime.now())) {
             throw new UnauthorizedException(HttpStatus.UNAUTHORIZED, "AUTH-401-003", "Refresh token expired");
         }
         return refreshToken.getUserId();

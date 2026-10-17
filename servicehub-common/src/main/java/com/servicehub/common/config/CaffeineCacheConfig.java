@@ -28,16 +28,13 @@ public class CaffeineCacheConfig {
 
         // Categories change rarely — safe to cache for longer
         cacheManager.registerCustomCache(
-                "Categories",
+                "categories",
                 Caffeine.newBuilder()
                     .maximumSize(200)
                     .expireAfterWrite(1,TimeUnit.HOURS)
                     .recordStats()
                 .build());
 
-        // Register new cache here as we need.
-
-        // Add this block inside the existing cacheManager() method, alongside the categories/vendorSummaries registrations:
         cacheManager.registerCustomCache(
                 "amcPlans",
                 Caffeine.newBuilder()
@@ -45,6 +42,41 @@ public class CaffeineCacheConfig {
                     .expireAfterWrite(1, TimeUnit.HOURS)
                     .recordStats()
                 .build());
+
+        cacheManager.registerCustomCache(
+                "vendorSummaries",
+                Caffeine.newBuilder()
+                        .maximumSize(50)
+                        .expireAfterWrite(1, TimeUnit.HOURS)
+                        .recordStats()
+                        .build()
+        );
+
+        cacheManager.registerCustomCache(
+                "otpStore",
+                Caffeine.newBuilder()
+                        .maximumSize(1000)
+                        .expireAfterWrite(2, TimeUnit.MINUTES)
+                        .recordStats()
+                        .build()
+        );
+        cacheManager.registerCustomCache(
+                "otpAttempts",
+                Caffeine.newBuilder()
+                        .maximumSize(1000)
+                        .expireAfterWrite(10, TimeUnit.MINUTES)
+                        .recordStats()
+                        .build()
+        );
+
+        cacheManager.registerCustomCache(
+                "usersCache",
+                Caffeine.newBuilder()
+                        .maximumSize(200)
+                        .expireAfterWrite(10,TimeUnit.MINUTES)
+                        .recordStats()
+                        .build()
+        );
 
         return cacheManager;
     }

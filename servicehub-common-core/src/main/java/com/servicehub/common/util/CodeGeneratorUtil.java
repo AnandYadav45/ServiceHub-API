@@ -2,6 +2,7 @@ package com.servicehub.common.util;
 
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
+import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.concurrent.ThreadLocalRandom;
@@ -28,5 +29,15 @@ public class CodeGeneratorUtil {
 
         System.out.println("AES-256 Key:");
         System.out.println(base64Key);
+
+
+        byte[] bytes = new byte[32];
+        new SecureRandom().nextBytes(bytes);
+
+        String password = Base64.getEncoder()
+                .withoutPadding()
+                .encodeToString(bytes);
+
+        System.out.println("password : "+password);
     }
 }

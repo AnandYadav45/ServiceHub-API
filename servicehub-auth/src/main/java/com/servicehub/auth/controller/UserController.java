@@ -26,7 +26,7 @@ public class UserController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<Page<UserDto>>> getAllUsers(@PageableDefault(
-            page = 0, size = 10, sort = "id",direction = Sort.Direction.DESC) Pageable pageable) {
+            page = 0, size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.success(userService.fetchUsers(pageable)));
 
     }

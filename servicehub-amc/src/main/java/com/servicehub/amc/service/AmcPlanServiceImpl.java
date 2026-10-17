@@ -6,6 +6,8 @@ import com.servicehub.amc.entity.AmcPlan;
 import com.servicehub.amc.mapper.AmcPlanMapper;
 import com.servicehub.amc.repository.AmcPlanRepository;
 import com.servicehub.common.exception.ResourceNotFoundException;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +28,7 @@ public class AmcPlanServiceImpl implements AmcPlanService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "amcPlans")
     public List<AmcPlanResponse> findAll() {
         List<AmcPlanResponse> list = new ArrayList<>();
         for (AmcPlan amcPlan : amcPlanRepository.findAll()) {
@@ -37,6 +40,7 @@ public class AmcPlanServiceImpl implements AmcPlanService {
 
     @Override
     @Transactional()
+    @CacheEvict(cacheNames = "amcPlans",allEntries = true)
     public AmcPlanResponse save(AmcPlanSaveRequest request) {
         AmcPlan amcPlan;
         if (request.id() != null) {
