@@ -10,10 +10,12 @@ import com.servicehub.crm.catalog.repository.SubCategoryRepository;
 import com.servicehub.crm.mapper.SubCategoryMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class SubCategoryServiceImpl implements SubCategoryService{
 
     private final SubCategoryRepository subCategoryRepository;
@@ -28,7 +30,9 @@ public class SubCategoryServiceImpl implements SubCategoryService{
 
     @Override
     public List<SubCategoryResponse> findAll() {
-        return List.of();
+        return subCategoryRepository.findAll().stream()
+                .map(subCategoryMapper::toResponse)
+                .toList();
     }
 
     @Override
@@ -37,8 +41,8 @@ public class SubCategoryServiceImpl implements SubCategoryService{
     }
 
     @Override
+    @Transactional
     public SubCategoryResponse save(SubCategorySaveRequest request) {
-        // The lookup the mapper couldn't do on its own
         Category category = categoryRepository.findById(request.categoryId())
                 .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "CRM-404-002", "Category not found: " + request.categoryId()));
 
@@ -51,7 +55,7 @@ public class SubCategoryServiceImpl implements SubCategoryService{
             subCategory = subCategoryMapper.toEntity(request);
         }
 
-        subCategory.setCategory(category);   // the one line the mapper structurally couldn't do for us
+        subCategory.setCategory(category);
 
         SubCategory saved = subCategoryRepository.save(subCategory);
         return subCategoryMapper.toResponse(saved);

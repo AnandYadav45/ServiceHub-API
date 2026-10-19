@@ -38,6 +38,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/**")
                         .permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET,
+                                "/api/v1/amc-plans",
+                                "/api/v1/amc-plans/**")
+                        .permitAll()
                         .requestMatchers("/api/v1/admin/amc-plans/**")
                         .hasRole("ADMIN")
                         .requestMatchers("/api/v1/amc-subscriptions/**")
