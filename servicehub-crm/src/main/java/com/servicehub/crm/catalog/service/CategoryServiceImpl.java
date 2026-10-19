@@ -30,7 +30,9 @@ public class CategoryServiceImpl implements CategoryService {
     @Transactional(readOnly = true)
     @Cacheable(cacheNames = "categories")
     public List<CategoryResponse> findAll() {
-        return List.of();
+        return categoryRepository.findAll().stream()
+                .map(categoryMapper::toResponse)
+                .toList();
     }
 
     @Override

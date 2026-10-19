@@ -105,6 +105,16 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
             return true;
         }
 
+        // Public catalog and AMC plan endpoints
+        if (HttpMethod.GET.equals(method)
+                && (path.equals("/api/v1/categories")
+                || path.matches("^/api/v1/categories/\\d+/subcategories$")
+                || path.equals("/api/v1/subcategories")
+                || path.equals("/api/v1/amc-plans")
+                || path.matches("^/api/v1/amc-plans/\\d+$"))) {
+            return true;
+        }
+
         // Product/static files may be public for GET only.
         // Keep uploads themselves protected.
         return HttpMethod.GET.equals(method)

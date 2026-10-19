@@ -45,7 +45,14 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/actuator/health")
+                        .requestMatchers("/actuator/**")
+                        .permitAll()
+
+                        .requestMatchers(org.springframework.http.HttpMethod.GET,
+                                "/api/v1/categories",
+                                "/api/v1/categories/**",
+                                "/api/v1/subcategories",
+                                "/api/v1/subcategories/**")
                         .permitAll()
 
                         .requestMatchers("/api/v1/admin/**")
