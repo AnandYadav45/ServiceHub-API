@@ -10,10 +10,12 @@ import com.servicehub.commerce.product.repository.ProductImageRepository;
 import com.servicehub.commerce.product.repository.ProductRepository;
 import com.servicehub.common.exception.BusinessValidationException;
 import com.servicehub.common.exception.ResourceNotFoundException;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -40,7 +42,8 @@ public class ProductServiceImpl  implements ProductService{
 
 
     @Override
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
+    @CacheEvict(cacheNames = "publicProducts", allEntries = true)
     public ProductResponse save(ProductSaveRequest request) {
         Product product;
         if (request.id() != null) {

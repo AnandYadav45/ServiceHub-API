@@ -79,7 +79,11 @@ public class GatewayJwtAuthFilter implements WebFilter, Ordered {
                 .value();
 
         // Allow browser CORS preflight requests.
-        if (HttpMethod.OPTIONS.equals(method)) {
+        if (HttpMethod.GET.equals(method)  && (path.startsWith("/api/v1/public/")
+                || path.equals("/actuator/prometheus") || path.startsWith("/actuator/health"))) {
+            return true;
+        }
+        if(HttpMethod.OPTIONS.equals(method)){
             return true;
         }
 

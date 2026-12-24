@@ -36,6 +36,8 @@ public class SecurityConfig {
 //                .cors(Customizer.withDefaults())
 //                .headers(SecurityHeaderCustomizer::apply)
                 .authorizeHttpRequests(auth -> auth
+
+                        .requestMatchers("/actuator/prometheus").permitAll()
                         .requestMatchers(
                                 "/actuator/health",
                                 "/v3/api-docs/**",
@@ -44,7 +46,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/v1/auth/register",
                                 "/api/v1/auth/login",
-                                    "/api/v1/auth/forgot-password",
+                                "/api/v1/auth/forgot-password",
+                                "/api/v1/auth/reset-password",
+                                "/api/v1/auth/refresh",
                                 "/api/v1/auth/otp/**",
                                 "/api/v1/auth/test").permitAll()
                         .requestMatchers("/api/v1/auth/user/**")

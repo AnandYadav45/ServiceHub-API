@@ -72,10 +72,12 @@ public class AmcSubscriptionServiceImpl implements AmcSubscriptionService {
             subscription.setStatus(AmcStatus.ACTIVE);
             subscription.setStartDate(LocalDate.now());
         } else {
+            if (!"ADMIN".equals(CurrentUser.getRole())) {
+                throw new org.springframework.security.access.AccessDeniedException("Only admin can change a subscription");
+            }
             subscription = subscriptionRepository.findById(request.id())
                     .orElseThrow(() -> new ResourceNotFoundException(HttpStatus.NOT_FOUND, "AMC-404-003", "Subscription not found: " + request.id()));
-            // an id-provided call with a different amcPlanId reads as a plan change — allowed here,
-            // recomputed below; no proration logic, deliberately kept simple
+
         }
 
         subscription.setAmcPlan(plan);

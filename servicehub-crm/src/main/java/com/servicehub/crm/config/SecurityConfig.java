@@ -45,8 +45,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        .requestMatchers("/actuator/health")
-                        .permitAll()
+                        .requestMatchers("/actuator/prometheus", "/actuator/health").permitAll()
 
                         .requestMatchers("/api/v1/admin/**")
                         .hasRole("ADMIN")

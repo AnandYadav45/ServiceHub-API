@@ -26,21 +26,25 @@ public class SecurityConfig {
                               RestAccessDeniedHandler deniedHandler) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(s ->
-                        s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .exceptionHandling(e ->
-                        e.authenticationEntryPoint(entryPoint)
-                        .accessDeniedHandler(deniedHandler))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/actuator/health")
                         .permitAll()
 
+                        .requestMatchers("/actuator/prometheus").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/public/**", "/uploads/**")
+                        .permitAll()
                         .requestMatchers("/api/v1/admin/products/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/v1/orders/**")
                         .hasAnyRole("CUSTOMER", "ADMIN")
                         .anyRequest().authenticated())
+
+                .sessionManagement(s ->
+                        s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(e ->
+                        e.authenticationEntryPoint(entryPoint)
+                                .accessDeniedHandler(deniedHandler))
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
